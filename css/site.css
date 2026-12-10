@@ -411,3 +411,18 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px), (max-height: 480px) {
   .sound { top: auto; bottom: 64px; right: 10px; width: 36px; height: 36px; }
 }
+
+/* the photo, used inside the computer */
+.ico-photo { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 2px solid #e8e6e0; box-shadow: 2px 2px 0 rgba(0,0,0,.35); }
+.sm-items .ico-photo { width: 24px; height: 24px; border-width: 1px; box-shadow: none; }
+.win-ico .ico-photo { width: 20px; height: 20px; display: block; border-width: 1px; box-shadow: none; }
+.task .ico-photo { width: 18px; height: 18px; border-width: 1px; box-shadow: none; }
+.start-photo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 1.5px solid var(--ink); }
+.sm-me { display: flex; align-items: center; gap: 12px; padding: 8px; }
+.sm-me img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 2px solid var(--ink); }
+.sm-me b { display: block; font-size: 15px; }
+.sm-me span { font-size: 12px; color: var(--muted); }
+
+/* the studio backdrop behind the desk diorama */
+#stage.studio { background: radial-gradient(ellipse 70% 65% at 50% 55%, #f4f3f0 0%, #dddcd8 55%, #b4b3af 100%); }
+#stage.studio ~ .hud { background: rgba(28, 29, 31, .78); color: #f0eee9; }

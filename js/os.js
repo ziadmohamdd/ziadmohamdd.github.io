@@ -15,7 +15,7 @@ const SOCIALS_HTML = `<div class="socials os-socials">
 
 // ---------- icons (drawn, not borrowed) ----------
 const I = {
-  about: `<svg viewBox="0 0 40 40"><rect x="6" y="4" width="28" height="32" rx="2" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/><circle cx="20" cy="15" r="5" fill="#5f6368" stroke="#1c1d1f" stroke-width="2"/><path d="M11 30c1-5 5-7 9-7s8 2 9 7" fill="#5f6368" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  about: `<img class="ico-photo" src="assets/ziad.webp" alt="">`,
   research: `<svg viewBox="0 0 40 40"><path d="M8 6h18l6 6v22H8z" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/><path d="M26 6v6h6" fill="none" stroke="#1c1d1f" stroke-width="2"/><path d="M12 18h16M12 23h16M12 28h10" stroke="#1c1d1f" stroke-width="2"/><circle cx="29" cy="29" r="5" fill="#b8ad96" stroke="#1c1d1f" stroke-width="2"/></svg>`,
   projects: `<svg viewBox="0 0 40 40"><path d="M4 10h12l3 4h17v20H4z" fill="#b8ad96" stroke="#1c1d1f" stroke-width="2"/><path d="M4 16h32" stroke="#1c1d1f" stroke-width="2"/><path d="M14 24l-3 3 3 3M26 24l3 3-3 3M22 22l-4 10" fill="none" stroke="#1c1d1f" stroke-width="2"/></svg>`,
   experience: `<svg viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="22" rx="2" fill="#5f6368" stroke="#1c1d1f" stroke-width="2"/><path d="M15 12V8h10v4" fill="none" stroke="#1c1d1f" stroke-width="2"/><path d="M5 21h30" stroke="#1c1d1f" stroke-width="2"/><rect x="17" y="18" width="6" height="6" fill="#b8ad96" stroke="#1c1d1f" stroke-width="2"/></svg>`,
@@ -33,7 +33,7 @@ const APPS = {
     el.innerHTML = `
       <div class="about">
         <div class="about-head">
-          <div class="monogram" aria-hidden="true">ZM</div>
+          <img class="avatar" src="assets/ziad.webp" alt="Ziad Mohamed" width="104" height="104">
           <div>
             <h1>${esc(PROFILE.name)}</h1>
             <p class="about-role">${esc(PROFILE.role)} · ${esc(PROFILE.location)}</p>
@@ -275,7 +275,7 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
       <div class="wins"></div>
     </div>
     <div class="taskbar">
-      <button class="start" aria-haspopup="menu" aria-expanded="false"><span class="start-logo">ZM</span>Start</button>
+      <button class="start" aria-haspopup="menu" aria-expanded="false"><img class="start-photo" src="assets/ziad.webp" alt="">Start</button>
       <div class="tasks"></div>
       <div class="tray-socials">
         <a class="social gh up" href="${urlOf("GitHub")}" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">${GH_SVG}</a>
@@ -286,6 +286,8 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
     <div class="startmenu" role="menu" hidden>
       <div class="sm-side">ZiadOS</div>
       <div class="sm-items">
+        <div class="sm-me"><img src="assets/ziad.webp" alt=""><div><b>${esc(PROFILE.name)}</b><span>${esc(PROFILE.role)}</span></div></div>
+        <hr>
         ${DESKTOP_ORDER.map((id) => `<button role="menuitem" data-app="${id}">${APPS[id].icon}<span>${esc(APPS[id].title)}</span></button>`).join("")}
         <hr>
         <button role="menuitem" class="sm-off"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="11" fill="none" stroke="#1c1d1f" stroke-width="3"/><path d="M20 6v14" stroke="#8c5a50" stroke-width="3"/></svg><span>Step away from the desk</span></button>

@@ -10,7 +10,7 @@ const CHORDS = [
   [45, 52, 55, 60],   // A E G C
 ];
 const BELLS = [74, 77, 79, 81, 84, 86]; // D minor pentatonic, high and soft
-const LEVEL = 0.55;
+const LEVEL = 1.0;
 const KEY = "zm-sound";
 
 export function createAmbience() {
