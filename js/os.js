@@ -4,6 +4,15 @@ import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS } f
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+// ---------- GitHub / LinkedIn buttons with hover glow ----------
+const GH_SVG = `<svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`;
+const LI_SVG = `<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`;
+const urlOf = (label) => PROFILE.links.find((l) => l.label === label).url;
+const SOCIALS_HTML = `<div class="socials os-socials">
+  <a class="social gh" href="${urlOf("GitHub")}" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">${GH_SVG}</a>
+  <a class="social li" href="${urlOf("LinkedIn")}" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">${LI_SVG}</a>
+</div>`;
+
 // ---------- icons (drawn, not borrowed) ----------
 const I = {
   about: `<svg viewBox="0 0 40 40"><rect x="6" y="4" width="28" height="32" rx="2" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><circle cx="20" cy="15" r="5" fill="#3b4cc0" stroke="#141a33" stroke-width="2"/><path d="M11 30c1-5 5-7 9-7s8 2 9 7" fill="#3b4cc0" stroke="#141a33" stroke-width="2"/></svg>`,
@@ -24,7 +33,7 @@ const APPS = {
     el.innerHTML = `
       <div class="about">
         <div class="about-head">
-          <div class="monogram" aria-hidden="true">ZM</div>
+          <img class="avatar" src="assets/ziad.webp" alt="Ziad Mohamed" width="104" height="104">
           <div>
             <h1>${esc(PROFILE.name)}</h1>
             <p class="about-role">${esc(PROFILE.role)} · ${esc(PROFILE.location)}</p>
@@ -36,6 +45,7 @@ const APPS = {
         <dl class="facts">${PROFILE.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         <h2>Skills</h2>
         <dl class="facts">${SKILLS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${SOCIALS_HTML}
         <div class="row-actions">
           <button class="btn primary" data-open="projects">See my projects</button>
           <button class="btn" data-open="resume">Open resume</button>
@@ -141,13 +151,17 @@ const APPS = {
   contact: { title: "Contact", icon: I.contact, size: [520, 420], render: (el) => {
     el.innerHTML = `
       <div class="pad contact">
-        <p>Working on something with signals, models or agents? I'd like to hear about it.</p>
+        <div class="contact-head">
+          <img class="avatar sm" src="assets/ziad.webp" alt="" width="64" height="64">
+          <p>Working on something with signals, models or agents? I'd like to hear about it.</p>
+        </div>
         <a class="mail" href="mailto:${PROFILE.email}">${esc(PROFILE.email)}</a>
         <div class="row-actions">
           <a class="btn primary" href="mailto:${PROFILE.email}">Write an email</a>
           <button class="btn copy">Copy address</button>
         </div>
-        <ul class="links">${PROFILE.links.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>
+        ${SOCIALS_HTML}
+        <ul class="links">${PROFILE.links.filter((l) => !["GitHub", "LinkedIn"].includes(l.label)).map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>
       </div>`;
     el.querySelector(".copy").addEventListener("click", async (e) => {
       try { await navigator.clipboard.writeText(PROFILE.email); e.target.textContent = "Copied"; }
@@ -263,6 +277,10 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
     <div class="taskbar">
       <button class="start" aria-haspopup="menu" aria-expanded="false"><span class="start-logo">ZM</span>Start</button>
       <div class="tasks"></div>
+      <div class="tray-socials">
+        <a class="social gh up" href="${urlOf("GitHub")}" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">${GH_SVG}</a>
+        <a class="social li up" href="${urlOf("LinkedIn")}" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">${LI_SVG}</a>
+      </div>
       <div class="tray"><span class="led"></span><span class="clock"></span></div>
     </div>
     <div class="startmenu" role="menu" hidden>

@@ -16,6 +16,7 @@ const LINES = [
   "",
   "CPU   : curiosity, 1 core, overclocked",
   "MEM   : 6 papers · 17 projects · 47 citations ........ <ok>",
+  "LANG  : English C1 (IELTS) ............................ <ok>",
   "",
   "Detecting devices...",
   "  E-JUST  Computer Science & IT, minor AI/DS ......... <ok>",
@@ -65,6 +66,7 @@ async function start3D() {
       leaveBtn: document.getElementById("leave"),
     });
     os.api = createOS(osEl, { getScale: scene.getScale, onShutdown: () => scene.zoomOut() });
+    scene.setOpenApp((id) => os.api.open(id));
     os.api.open("about");
   } catch (err) {
     console.error("3D failed, falling back to the simple version", err);

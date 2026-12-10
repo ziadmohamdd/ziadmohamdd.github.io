@@ -23,7 +23,7 @@ export const PROFILE = {
     ["Studying", "B.Sc. Computer Science and IT, minor in AI and data science, E-JUST, 2023 to 2027"],
     ["Focus", "EEG and biosignal deep learning, medical imaging, RAG, multi-agent LLM systems"],
     ["Research", "6 AI papers, 47 citations, h-index 3"],
-    ["English", "C2 Proficient (EF SET)"],
+    ["English", "C1 (IELTS)"],
   ],
   resume: "assets/Ziad_Mohamed_Resume.pdf",
 };
@@ -205,7 +205,7 @@ export const BEYOND = [
     "Competitive College Club, EducationUSA, 2022",
   ]},
   { name: "Courses and certificates", items: [
-    "EF SET English, C2 Proficient, 2025",
+    "IELTS, English level C1",
     "Algebra 4.5 Level 4, AwesomeMath, 2025",
     "Introduction to Modern AI, Cisco, 2025",
     "Introduction to Data Science, Cisco, 2025",
