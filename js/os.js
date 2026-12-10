@@ -15,16 +15,16 @@ const SOCIALS_HTML = `<div class="socials os-socials">
 
 // ---------- icons (drawn, not borrowed) ----------
 const I = {
-  about: `<svg viewBox="0 0 40 40"><rect x="6" y="4" width="28" height="32" rx="2" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><circle cx="20" cy="15" r="5" fill="#3b4cc0" stroke="#141a33" stroke-width="2"/><path d="M11 30c1-5 5-7 9-7s8 2 9 7" fill="#3b4cc0" stroke="#141a33" stroke-width="2"/></svg>`,
-  research: `<svg viewBox="0 0 40 40"><path d="M8 6h18l6 6v22H8z" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M26 6v6h6" fill="none" stroke="#141a33" stroke-width="2"/><path d="M12 18h16M12 23h16M12 28h10" stroke="#141a33" stroke-width="2"/><circle cx="29" cy="29" r="5" fill="#ffb238" stroke="#141a33" stroke-width="2"/></svg>`,
-  projects: `<svg viewBox="0 0 40 40"><path d="M4 10h12l3 4h17v20H4z" fill="#ffb238" stroke="#141a33" stroke-width="2"/><path d="M4 16h32" stroke="#141a33" stroke-width="2"/><path d="M14 24l-3 3 3 3M26 24l3 3-3 3M22 22l-4 10" fill="none" stroke="#141a33" stroke-width="2"/></svg>`,
-  experience: `<svg viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="22" rx="2" fill="#3b4cc0" stroke="#141a33" stroke-width="2"/><path d="M15 12V8h10v4" fill="none" stroke="#141a33" stroke-width="2"/><path d="M5 21h30" stroke="#141a33" stroke-width="2"/><rect x="17" y="18" width="6" height="6" fill="#ffb238" stroke="#141a33" stroke-width="2"/></svg>`,
-  honors: `<svg viewBox="0 0 40 40"><path d="M12 6h16v10a8 8 0 0 1-16 0z" fill="#ffb238" stroke="#141a33" stroke-width="2"/><path d="M12 9H6v3a6 6 0 0 0 6 6M28 9h6v3a6 6 0 0 1-6 6" fill="none" stroke="#141a33" stroke-width="2"/><path d="M20 24v6M13 34h14v-4H13z" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/></svg>`,
-  beyond: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M20 6c-5 5-5 23 0 28M20 6c5 5 5 23 0 28M7 15h26M7 25h26" fill="none" stroke="#141a33" stroke-width="2"/><circle cx="29" cy="11" r="4" fill="#e2483d" stroke="#141a33" stroke-width="2"/></svg>`,
-  contact: `<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="2" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M5 11l15 11 15-11" fill="none" stroke="#141a33" stroke-width="2"/><circle cx="32" cy="10" r="5" fill="#e2483d" stroke="#141a33" stroke-width="2"/></svg>`,
-  resume: `<svg viewBox="0 0 40 40"><path d="M9 4h16l7 7v25H9z" fill="#fff" stroke="#141a33" stroke-width="2"/><path d="M25 4v7h7" fill="none" stroke="#141a33" stroke-width="2"/><rect x="7" y="22" width="20" height="9" fill="#e2483d" stroke="#141a33" stroke-width="2"/><text x="17" y="29.5" font-size="7" font-family="monospace" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></svg>`,
-  terminal: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" rx="2" fill="#141a33" stroke="#141a33" stroke-width="2"/><path d="M10 16l5 4-5 4" fill="none" stroke="#7CFFB2" stroke-width="2.5"/><path d="M18 25h10" stroke="#7CFFB2" stroke-width="2.5"/></svg>`,
-  eeg: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" rx="2" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M7 20h6l2-6 3 12 3-15 3 13 2-4h7" fill="none" stroke="#e2483d" stroke-width="2"/></svg>`,
+  about: `<svg viewBox="0 0 40 40"><rect x="6" y="4" width="28" height="32" rx="2" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/><circle cx="20" cy="15" r="5" fill="#5f6368" stroke="#1c1d1f" stroke-width="2"/><path d="M11 30c1-5 5-7 9-7s8 2 9 7" fill="#5f6368" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  research: `<svg viewBox="0 0 40 40"><path d="M8 6h18l6 6v22H8z" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/><path d="M26 6v6h6" fill="none" stroke="#1c1d1f" stroke-width="2"/><path d="M12 18h16M12 23h16M12 28h10" stroke="#1c1d1f" stroke-width="2"/><circle cx="29" cy="29" r="5" fill="#b8ad96" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  projects: `<svg viewBox="0 0 40 40"><path d="M4 10h12l3 4h17v20H4z" fill="#b8ad96" stroke="#1c1d1f" stroke-width="2"/><path d="M4 16h32" stroke="#1c1d1f" stroke-width="2"/><path d="M14 24l-3 3 3 3M26 24l3 3-3 3M22 22l-4 10" fill="none" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  experience: `<svg viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="22" rx="2" fill="#5f6368" stroke="#1c1d1f" stroke-width="2"/><path d="M15 12V8h10v4" fill="none" stroke="#1c1d1f" stroke-width="2"/><path d="M5 21h30" stroke="#1c1d1f" stroke-width="2"/><rect x="17" y="18" width="6" height="6" fill="#b8ad96" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  honors: `<svg viewBox="0 0 40 40"><path d="M12 6h16v10a8 8 0 0 1-16 0z" fill="#b8ad96" stroke="#1c1d1f" stroke-width="2"/><path d="M12 9H6v3a6 6 0 0 0 6 6M28 9h6v3a6 6 0 0 1-6 6" fill="none" stroke="#1c1d1f" stroke-width="2"/><path d="M20 24v6M13 34h14v-4H13z" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  beyond: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/><path d="M20 6c-5 5-5 23 0 28M20 6c5 5 5 23 0 28M7 15h26M7 25h26" fill="none" stroke="#1c1d1f" stroke-width="2"/><circle cx="29" cy="11" r="4" fill="#8c5a50" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  contact: `<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="2" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/><path d="M5 11l15 11 15-11" fill="none" stroke="#1c1d1f" stroke-width="2"/><circle cx="32" cy="10" r="5" fill="#8c5a50" stroke="#1c1d1f" stroke-width="2"/></svg>`,
+  resume: `<svg viewBox="0 0 40 40"><path d="M9 4h16l7 7v25H9z" fill="#fff" stroke="#1c1d1f" stroke-width="2"/><path d="M25 4v7h7" fill="none" stroke="#1c1d1f" stroke-width="2"/><rect x="7" y="22" width="20" height="9" fill="#8c5a50" stroke="#1c1d1f" stroke-width="2"/><text x="17" y="29.5" font-size="7" font-family="monospace" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></svg>`,
+  terminal: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" rx="2" fill="#1c1d1f" stroke="#1c1d1f" stroke-width="2"/><path d="M10 16l5 4-5 4" fill="none" stroke="#c9cfc4" stroke-width="2.5"/><path d="M18 25h10" stroke="#c9cfc4" stroke-width="2.5"/></svg>`,
+  eeg: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" rx="2" fill="#e8e6e0" stroke="#1c1d1f" stroke-width="2"/><path d="M7 20h6l2-6 3 12 3-15 3 13 2-4h7" fill="none" stroke="#8c5a50" stroke-width="2"/></svg>`,
 };
 
 // ---------- apps ----------
@@ -33,7 +33,7 @@ const APPS = {
     el.innerHTML = `
       <div class="about">
         <div class="about-head">
-          <img class="avatar" src="assets/ziad.webp" alt="Ziad Mohamed" width="104" height="104">
+          <div class="monogram" aria-hidden="true">ZM</div>
           <div>
             <h1>${esc(PROFILE.name)}</h1>
             <p class="about-role">${esc(PROFILE.role)} · ${esc(PROFILE.location)}</p>
@@ -244,14 +244,14 @@ const APPS = {
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       const lab = 64, W = w - lab, rh = h / names.length;
       buf.forEach((b, i) => { for (let k = 0; k < 2; k++) b.push(sample(st[i])); while (b.length > W) b.shift(); });
-      ctx.fillStyle = "#0f1530"; ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = "rgba(124,255,178,.08)"; ctx.lineWidth = 1;
+      ctx.fillStyle = "#121314"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(255,255,255,.05)"; ctx.lineWidth = 1;
       for (let x = lab; x < w; x += 25) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       ctx.font = "11px 'IBM Plex Mono', monospace";
       names.forEach((n, i) => {
         const y = rh * i + rh / 2;
-        ctx.fillStyle = "#8f98c9"; ctx.fillText(n, 8, y + 4);
-        ctx.strokeStyle = st[i].ev ? "#ff6b5e" : "#7CFFB2"; ctx.lineWidth = 1.3; ctx.beginPath();
+        ctx.fillStyle = "#77756f"; ctx.fillText(n, 8, y + 4);
+        ctx.strokeStyle = st[i].ev ? "#c9958c" : "#a9a7a1"; ctx.lineWidth = 1.3; ctx.beginPath();
         buf[i].forEach((v, x) => { const yy = y - v * rh * 0.18; x ? ctx.lineTo(lab + x, yy) : ctx.moveTo(lab, yy); });
         ctx.stroke();
       });
@@ -288,7 +288,7 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
       <div class="sm-items">
         ${DESKTOP_ORDER.map((id) => `<button role="menuitem" data-app="${id}">${APPS[id].icon}<span>${esc(APPS[id].title)}</span></button>`).join("")}
         <hr>
-        <button role="menuitem" class="sm-off"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="11" fill="none" stroke="#141a33" stroke-width="3"/><path d="M20 6v14" stroke="#e2483d" stroke-width="3"/></svg><span>Step away from the desk</span></button>
+        <button role="menuitem" class="sm-off"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="11" fill="none" stroke="#1c1d1f" stroke-width="3"/><path d="M20 6v14" stroke="#8c5a50" stroke-width="3"/></svg><span>Step away from the desk</span></button>
       </div>
     </div>`;
 

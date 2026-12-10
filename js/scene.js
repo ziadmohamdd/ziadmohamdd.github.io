@@ -1,5 +1,5 @@
-// The 3D room: a night-time desk with a working computer, a holographic brain,
-// a neon sign, a portrait and glowing social links.
+// The 3D room: a quiet desk in the dark with a working computer, one warm lamp,
+// a faint constellation of neurons and two social links on the wall.
 // World units are millimetres. The computer screen is a real HTML desktop (ZiadOS)
 // placed with CSS3DRenderer and shown through a cut-out in the WebGL scene.
 import * as THREE from "three";
@@ -20,7 +20,7 @@ const LINKEDIN_PATH = "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.0
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const link = (label) => PROFILE.links.find((l) => l.label === label)?.url;
 
-export function startScene({ stage, osEl, hud, leaveBtn }) {
+export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterScreen = () => {} }) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- renderers ----------
@@ -30,16 +30,16 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
 
   const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   gl.domElement.className = "gl";
-  gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  gl.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 2));
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = THREE.PCFSoftShadowMap;
   gl.toneMapping = THREE.ACESFilmicToneMapping;
-  gl.toneMappingExposure = 1.05;
+  gl.toneMappingExposure = 0.92;
   stage.appendChild(gl.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x080b18);
-  scene.fog = new THREE.Fog(0x080b18, 3200, 7000);
+  scene.background = new THREE.Color(0x030304);
+  scene.fog = new THREE.Fog(0x030304, 2200, 4600);
 
   const camera = new THREE.PerspectiveCamera(38, 1, 10, 20000);
 
@@ -51,13 +51,13 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   const interactive = []; // meshes the pointer can hover/click
 
   // ---------- room ----------
-  const floor = add(new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), mat(0x141826, 0.95)));
+  const floor = add(new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), mat(0x0a0a0b, 0.95)));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
 
-  const wall = add(new THREE.Mesh(new THREE.PlaneGeometry(9000, 4000), mat(0x232842, 0.95)));
+  const wall = add(new THREE.Mesh(new THREE.PlaneGeometry(9000, 4000), mat(0x0e0e10, 0.95)));
   wall.position.set(0, 2000, WALL_Z - 4); wall.receiveShadow = true;
 
-  const side = add(new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), mat(0x1c2036, 0.95)));
+  const side = add(new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), mat(0x0c0c0e, 0.95)));
   side.rotation.y = Math.PI / 2; side.position.set(-1500, 2000, 1000); side.receiveShadow = true;
 
   // window with a night skyline
@@ -68,7 +68,7 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   [-470, 470, 0].forEach((z) => { const b = add(new THREE.Mesh(new THREE.BoxGeometry(30, 1160, z ? 40 : 24), frameM)); b.position.set(-1490, 1650, 200 + z); });
 
   // ---------- desk ----------
-  const wood = mat(0x7a5236, 0.62); wood.map = woodTexture();
+  const wood = mat(0x5a4030, 0.62); wood.map = woodTexture();
   const top = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(1900, 40, 820, 3, 8), wood)));
   top.position.set(0, DESK_Y - 20, -280);
   const legM = mat(0x22252e, 0.4, 0.6);
@@ -76,14 +76,8 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
     const l = shadowy(add(new THREE.Mesh(new THREE.BoxGeometry(40, DESK_Y - 40, 40), legM)));
     l.position.set(x, (DESK_Y - 40) / 2, z);
   });
-  // LED strip under the desk edge
-  const strip = add(new THREE.Mesh(new THREE.BoxGeometry(1860, 6, 6), glow(0x5ff3ff, 0.9)));
-  strip.position.set(0, DESK_Y - 44, 128);
-  const stripLight = add(new THREE.PointLight(0x5ff3ff, 1.2, 1400, 0));
-  stripLight.position.set(0, 300, 300);
-
   // ---------- computer ----------
-  const shell = mat(0x2a2e38, 0.45, 0.2);
+  const shell = mat(0x1d1e21, 0.45, 0.2);
   const bezel = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(SCREEN.w + 44, SCREEN.h + 64, 36, 4, 10), shell)));
   bezel.position.set(0, SCREEN_C.y - 8, SCREEN_C.z - 19);
   const led = add(new THREE.Mesh(new THREE.CircleGeometry(3.5, 16), new THREE.MeshBasicMaterial({ color: 0x3ddc84 })));
@@ -103,14 +97,14 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   screenObj.scale.setScalar(SCREEN.w / SCREEN_PX.w);
   scene.add(screenObj);
 
-  const screenGlow = add(new THREE.PointLight(0x8a9bff, 2.2, 1600, 0));
+  const screenGlow = add(new THREE.PointLight(0xcfd6e0, 1.5, 1400, 0));
   screenGlow.position.set(0, SCREEN_C.y, SCREEN_C.z + 260);
 
   // keyboard
-  const kb = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(450, 22, 150, 2, 6), mat(0x2d313c, 0.5))));
+  const kb = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(450, 22, 150, 2, 6), mat(0x1f2023, 0.5))));
   kb.position.set(-10, DESK_Y + 11, -150); kb.rotation.y = 0.03;
   const keyGeo = new RoundedBoxGeometry(26, 10, 26, 2, 3);
-  const keys = new THREE.InstancedMesh(keyGeo, mat(0xe9e5d6, 0.55), 75);
+  const keys = new THREE.InstancedMesh(keyGeo, mat(0xb9b5ac, 0.6), 75);
   const dummy = new THREE.Object3D(); let k = 0;
   for (let r = 0; r < 5; r++) for (let c = 0; c < 15; c++) {
     const isSpace = r === 4 && c === 5;
@@ -119,17 +113,17 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
     dummy.updateMatrix(); keys.setMatrixAt(k++, dummy.matrix);
   }
   keys.castShadow = true; kb.add(keys);
-  const accent = new THREE.InstancedMesh(keyGeo, glow(0xffb238, 0.95), 3);
+  const accent = new THREE.InstancedMesh(keyGeo, mat(0x6f6b65, 0.6), 3);
   [[0, 0], [14, 0], [14, 3]].forEach(([c, r], i) => { dummy.scale.set(1, 1.02, 1); dummy.position.set(-196 + c * 28, 15.2, -56 + r * 28); dummy.updateMatrix(); accent.setMatrixAt(i, dummy.matrix); });
   kb.add(accent);
 
   // mouse and pad
-  shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(300, 4, 240, 2, 2), mat(0x3b4cc0, 0.9)))).position.set(380, DESK_Y + 2, -150);
-  const mouse = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(62, 32, 104, 4, 16), mat(0xe9e5d6, 0.45))));
+  shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(300, 4, 240, 2, 2), mat(0x161618, 0.95)))).position.set(380, DESK_Y + 2, -150);
+  const mouse = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(62, 32, 104, 4, 16), mat(0xb9b5ac, 0.45))));
   mouse.position.set(375, DESK_Y + 20, -140); mouse.rotation.y = -0.15;
 
   // desk lamp
-  const lampM = mat(0xe2483d, 0.35, 0.3);
+  const lampM = mat(0x1c1c1e, 0.4, 0.5);
   const lamp = new THREE.Group(); lamp.position.set(-760, DESK_Y, -460); scene.add(lamp);
   shadowy(add(new THREE.Mesh(new THREE.CylinderGeometry(80, 90, 18, 40), lampM), lamp)).position.y = 9;
   const chrome = mat(0xb8bcc6, 0.3, 0.8);
@@ -146,7 +140,7 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   spot.position.set(-430, DESK_Y + 490, -370);
   spot.target.position.set(-150, DESK_Y, -230);
   spot.castShadow = true;
-  spot.shadow.mapSize.set(2048, 2048);
+  spot.shadow.mapSize.setScalar(phone ? 1024 : 2048);
   spot.shadow.camera.near = 50; spot.shadow.camera.far = 3000;
   spot.shadow.bias = -0.0004;
   scene.add(spot, spot.target);
@@ -162,7 +156,7 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   const dust = add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xffd9a8, size: 4, map: dotTexture(), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
 
   // coffee mug with steam
-  const mugM = mat(0xf4f1e6, 0.4);
+  const mugM = mat(0xd9d6cf, 0.4);
   const mug = new THREE.Group(); mug.position.set(690, DESK_Y, -250); scene.add(mug);
   const mugBody = shadowy(add(new THREE.Mesh(new THREE.CylinderGeometry(42, 38, 100, 32, 1, true), mugM.clone()), mug));
   mugBody.material.side = THREE.DoubleSide; mugBody.position.y = 50;
@@ -171,7 +165,7 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   coffee.rotation.x = -Math.PI / 2; coffee.position.y = 85;
   const handle = shadowy(add(new THREE.Mesh(new THREE.TorusGeometry(24, 7, 12, 24, Math.PI), mugM), mug));
   handle.position.set(42, 52, 0); handle.rotation.z = -Math.PI / 2;
-  add(new THREE.Mesh(new THREE.CylinderGeometry(42.6, 41.2, 18, 32, 1, true), mat(0x3b4cc0, 0.4)), mug).position.y = 62;
+  add(new THREE.Mesh(new THREE.CylinderGeometry(42.6, 41.2, 18, 32, 1, true), mat(0x2a2a2c, 0.4)), mug).position.y = 62;
   const steam = [];
   for (let i = 0; i < 3; i++) {
     const s = add(new THREE.Mesh(new THREE.PlaneGeometry(40, 120), new THREE.MeshBasicMaterial({ map: steamTexture(), transparent: true, opacity: 0, depthWrite: false })), mug);
@@ -179,7 +173,7 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   }
 
   // books and notes
-  const bookColors = [0x3b4cc0, 0xffb238, 0x2f7d6d];
+  const bookColors = [0x2c2a28, 0x4a453f, 0x23262a];
   [[260, 42, 190, 0.05], [240, 36, 175, -0.08], [270, 30, 200, 0.12]].reduce((y, [w, h, d, r], i) => {
     const b = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 3), mat(bookColors[i], 0.75))));
     b.position.set(-430, DESK_Y + y + h / 2, -470); b.rotation.y = r;
@@ -195,8 +189,8 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
 
   // plant
   const plant = new THREE.Group(); plant.position.set(840, DESK_Y, -580); scene.add(plant);
-  shadowy(add(new THREE.Mesh(new THREE.CylinderGeometry(70, 55, 130, 24), mat(0xc96f4a, 0.8)), plant)).position.y = 65;
-  const leafM = mat(0x3f8f5c, 0.6);
+  shadowy(add(new THREE.Mesh(new THREE.CylinderGeometry(70, 55, 130, 24), mat(0x3a332e, 0.8)), plant)).position.y = 65;
+  const leafM = mat(0x24382c, 0.7);
   for (let i = 0; i < 9; i++) {
     const leaf = shadowy(add(new THREE.Mesh(new THREE.SphereGeometry(1, 12, 10), leafM), plant));
     const a = (i / 9) * Math.PI * 2, tilt = 0.5 + (i % 3) * 0.2;
@@ -208,28 +202,28 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   // ---------- hologram brain (the centrepiece) ----------
   const holo = new THREE.Group(); holo.position.set(520, DESK_Y, -470); scene.add(holo);
   shadowy(add(new THREE.Mesh(new THREE.CylinderGeometry(78, 90, 26, 48), mat(0x1b1f2c, 0.35, 0.7)), holo)).position.y = 13;
-  const ring = add(new THREE.Mesh(new THREE.TorusGeometry(64, 4, 12, 64), glow(0x5ff3ff, 1)), holo);
+  const ring = add(new THREE.Mesh(new THREE.TorusGeometry(64, 4, 12, 64), glow(0xdde4ea, 0.5)), holo);
   ring.rotation.x = -Math.PI / 2; ring.position.y = 27;
-  const beam = add(new THREE.Mesh(new THREE.CylinderGeometry(175, 60, 230, 48, 1, true), glow(0x5ff3ff, 0.07)), holo);
+  const beam = add(new THREE.Mesh(new THREE.CylinderGeometry(175, 60, 230, 48, 1, true), glow(0xdde4ea, 0.03)), holo);
   beam.material.side = THREE.DoubleSide; beam.position.y = 140;
-  const holoLight = add(new THREE.PointLight(0x5ff3ff, 1.6, 900, 0), holo); holoLight.position.y = 260;
+  const holoLight = add(new THREE.PointLight(0xdde4ea, 0.35, 700, 0), holo); holoLight.position.y = 260;
 
   const brain = new THREE.Group(); brain.position.y = 330; holo.add(brain);
   const { nodes, edges } = makeBrain();
   const nodeGeo = new THREE.BufferGeometry(); nodeGeo.setAttribute("position", new THREE.BufferAttribute(nodes, 3));
-  const nodeMat = new THREE.PointsMaterial({ color: 0x9ff8ff, size: 9, map: dotTexture(), transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const nodeMat = new THREE.PointsMaterial({ color: 0xe6edf2, size: 7, map: dotTexture(), transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   add(new THREE.Points(nodeGeo, nodeMat), brain);
   const edgePos = new Float32Array(edges.length * 6);
   edges.forEach(([a, b], i) => { edgePos.set(nodes.subarray(a * 3, a * 3 + 3), i * 6); edgePos.set(nodes.subarray(b * 3, b * 3 + 3), i * 6 + 3); });
   const edgeGeo = new THREE.BufferGeometry(); edgeGeo.setAttribute("position", new THREE.BufferAttribute(edgePos, 3));
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x3fb8ff, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x8d99a3, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   add(new THREE.LineSegments(edgeGeo, edgeMat), brain);
   // signals travelling along the connections
   const PULSES = 70;
   const pulsePos = new Float32Array(PULSES * 3);
   const pulses = Array.from({ length: PULSES }, () => ({ e: (Math.random() * edges.length) | 0, t: Math.random(), v: 0.6 + Math.random() * 1.2 }));
   const pulseGeo = new THREE.BufferGeometry(); pulseGeo.setAttribute("position", new THREE.BufferAttribute(pulsePos, 3));
-  const pulseMat = new THREE.PointsMaterial({ color: 0xffe08a, size: 16, map: dotTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const pulseMat = new THREE.PointsMaterial({ color: 0xffffff, size: 11, map: dotTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   add(new THREE.Points(pulseGeo, pulseMat), brain);
   // invisible hit volume for the brain
   const brainHit = add(new THREE.Mesh(new THREE.SphereGeometry(170, 12, 10), new THREE.MeshBasicMaterial({ visible: false })), holo);
@@ -237,33 +231,12 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   brainHit.userData = { label: "Explore my projects", action: "projects", hoverTarget: brain };
   interactive.push(brainHit);
 
-  // ---------- wall: neon name, portrait, shelf, social tiles ----------
-  // neon sign
-  const neonTex = new THREE.CanvasTexture(document.createElement("canvas"));
-  const neon = add(new THREE.Mesh(new THREE.PlaneGeometry(1100, 330), new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })));
-  neon.position.set(-230, 1620, WALL_Z + 6);
-  const neonLight = add(new THREE.PointLight(0xff5fd2, 0, 1500, 0));
-  neonLight.position.set(-230, 1600, WALL_Z + 220);
-  document.fonts.load('120px "Tilt Neon"').catch(() => {}).finally(() => {
-    neon.material.map = neonTexture(); neon.material.needsUpdate = true;
-  });
-
-  // portrait
-  const portrait = new THREE.Group(); portrait.position.set(-640, 1210, WALL_Z + 14); scene.add(portrait);
-  shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(360, 360, 24, 3, 6), mat(0x15192a, 0.35, 0.4)), portrait));
-  const photoTex = new THREE.TextureLoader().load("assets/ziad.webp", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
-  const photo = add(new THREE.Mesh(new THREE.PlaneGeometry(316, 316), new THREE.MeshStandardMaterial({ map: photoTex, roughness: 0.55 })), portrait);
-  photo.position.z = 12.5;
-  const frameGlow = add(new THREE.Mesh(new THREE.PlaneGeometry(420, 420), new THREE.MeshBasicMaterial({ map: haloTexture("#5ff3ff"), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })), portrait);
-  frameGlow.position.z = -2;
-  photo.userData = { label: "About me", action: "about", hoverTarget: portrait, halo: frameGlow };
-  interactive.push(photo);
-
+  // ---------- wall: shelf and social tiles ----------
   // shelf with books
   const shelf = shadowy(add(new THREE.Mesh(new THREE.BoxGeometry(700, 24, 200), wood)));
   shelf.position.set(560, 1440, -615);
   let bx = 280;
-  [[70, 260, 0x3b4cc0], [55, 230, 0xf4f1e6], [80, 280, 0xe2483d], [50, 220, 0x2f7d6d], [65, 250, 0xffb238], [48, 240, 0x2a2e38], [72, 270, 0x6d5bd0]].forEach(([w, h, c], i) => {
+  [[70, 260, 0x2a2826], [55, 230, 0x4b4741], [80, 280, 0x1f2124], [50, 220, 0x3a3631], [65, 250, 0x2d2f33], [48, 240, 0x45413b], [72, 270, 0x262422]].forEach(([w, h, c], i) => {
     const b = shadowy(add(new THREE.Mesh(new THREE.BoxGeometry(w, h, 160), mat(c, 0.8))));
     b.position.set(bx + w / 2, 1452 + h / 2, -610); if (i === 6) { b.rotation.z = -0.25; b.position.x += 30; }
     bx += w + 4;
@@ -271,16 +244,16 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
 
   // floating social tiles
   const socials = [
-    { label: "Open my GitHub", url: link("GitHub"), x: 640, color: "#181c2b", fg: "#ffffff", ring: "#c7d0ff", path: GITHUB_PATH, glowHex: 0xc7d0ff },
-    { label: "Open my LinkedIn", url: link("LinkedIn"), x: 840, color: "#0a66c2", fg: "#ffffff", ring: "#7cc4ff", path: LINKEDIN_PATH, glowHex: 0x5fb4ff },
+    { label: "Open my GitHub", url: link("GitHub"), x: 640, color: "#141416", fg: "#d9d6cf", ring: "#e8e6e1", path: GITHUB_PATH, glowHex: 0xc7d0ff },
+    { label: "Open my LinkedIn", url: link("LinkedIn"), x: 840, color: "#141416", fg: "#d9d6cf", ring: "#e8e6e1", path: LINKEDIN_PATH, glowHex: 0x5fb4ff },
   ].map((s, i) => {
     const g = new THREE.Group(); g.position.set(s.x, TILE_Y, WALL_Z + 90); scene.add(g);
     const tile = shadowy(add(new THREE.Mesh(new RoundedBoxGeometry(150, 150, 26, 4, 22), [
       mat(s.color, 0.4), mat(s.color, 0.4), mat(s.color, 0.4), mat(s.color, 0.4),
-      new THREE.MeshStandardMaterial({ map: logoTexture(s), roughness: 0.35, emissive: 0xffffff, emissiveMap: logoTexture(s), emissiveIntensity: 0.25 }),
+      new THREE.MeshStandardMaterial({ map: logoTexture(s), roughness: 0.35, emissive: 0xffffff, emissiveMap: logoTexture(s), emissiveIntensity: 0.12 }),
       mat(s.color, 0.4),
     ]), g));
-    const halo = add(new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshBasicMaterial({ map: haloTexture(s.ring), transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })), g);
+    const halo = add(new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshBasicMaterial({ map: haloTexture(s.ring), transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })), g);
     halo.position.z = -16;
     tile.userData = { label: s.label, url: s.url, hoverTarget: g, halo, phase: i * 1.7 };
     interactive.push(tile);
@@ -288,8 +261,8 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   });
 
   // ---------- light ----------
-  scene.add(new THREE.HemisphereLight(0x8c97ff, 0x120f14, 0.5));
-  const moon = new THREE.DirectionalLight(0x9fb0ff, 0.85);
+  scene.add(new THREE.HemisphereLight(0x9aa2ad, 0x0b0a0a, 0.16));
+  const moon = new THREE.DirectionalLight(0x8e9cb2, 0.32);
   moon.position.set(-2600, 2600, 600); moon.target.position.set(0, DESK_Y, -300);
   moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024);
   Object.assign(moon.shadow.camera, { left: -1500, right: 1500, top: 1500, bottom: -1500, near: 100, far: 7000 });
@@ -297,10 +270,10 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   scene.add(moon, moon.target);
 
   // ---------- camera choreography ----------
-  const OVERVIEW = { pos: new THREE.Vector3(-540, 1560, 1880), look: new THREE.Vector3(70, 1150, -400) };
-  const INTRO = { pos: new THREE.Vector3(-1250, 1650, 420), look: new THREE.Vector3(-1500, 1650, 200) }; // looking at the window
+  const OVERVIEW = { pos: new THREE.Vector3(-420, 1420, 1500), look: new THREE.Vector3(40, 1100, -420) };
+  const INTRO = { pos: new THREE.Vector3(-150, 1250, 4200), look: new THREE.Vector3(0, 1090, -420) }; // far back in the dark
   const cur = { pos: INTRO.pos.clone(), look: INTRO.look.clone() };
-  let tween = null, mode = "intro", neonOnAt = Infinity;
+  let tween = null, mode = "intro";
   const parallax = new THREE.Vector2(), parallaxT = new THREE.Vector2();
   let openApp = () => {};
 
@@ -317,12 +290,16 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
     leaveBtn.hidden = !on;
     hud.classList.toggle("hide", on);
   }
-  const idleHint = "Click the screen, the brain, the portrait or the icons";
+  const idleHint = phone ? "Tap the screen to begin" : "Click the screen to begin";
   function zoomIn(app) {
     if (app) openApp(app);
     if (mode === "zoom" || mode === "moving") return;
     mode = "moving"; hud.classList.add("hide"); setHover(null);
-    go(zoomPose(), 1300, () => { mode = "zoom"; setScreenInteractive(true); });
+    go(zoomPose(), 1300, () => {
+      mode = "zoom";
+      if (phone) onEnterScreen(); // phones read the desktop full screen
+      else setScreenInteractive(true);
+    });
   }
   function zoomOut() {
     if (mode !== "zoom") return;
@@ -374,7 +351,11 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     camera.aspect = w / h;
-    camera.fov = camera.aspect < 1.2 ? 50 : 40;
+    camera.fov = camera.aspect < 0.8 ? 55 : camera.aspect < 1.2 ? 50 : 40;
+    // portrait screens: step back and face the computer so the whole setup fits
+    if (camera.aspect < 1) OVERVIEW.pos.set(40, 1420, 1500 + (1 - camera.aspect) * 800), OVERVIEW.look.set(150, 1090, -420);
+    else OVERVIEW.pos.set(-420, 1420, 1500), OVERVIEW.look.set(40, 1100, -420);
+    if (mode === "overview" && !tween) { cur.pos.copy(OVERVIEW.pos); cur.look.copy(OVERVIEW.look); }
     camera.updateProjectionMatrix();
     gl.setSize(w, h); css.setSize(w, h);
     if (mode === "zoom") { const z = zoomPose(); cur.pos.copy(z.pos); cur.look.copy(z.look); }
@@ -395,18 +376,9 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
       if (t === 1) { const d = tween.done; tween = null; d && d(); }
     }
     parallax.lerp(mode === "overview" ? parallaxT : tmpA.set(0, 0, 0), 0.05);
-    camera.position.set(cur.pos.x + parallax.x * 140, cur.pos.y - parallax.y * 70, cur.pos.z);
+    const drift = mode === "overview" && !reduceMotion ? Math.sin(T * 0.13) * 45 : 0; // a slow, breathing sway
+    camera.position.set(cur.pos.x + parallax.x * 120 + drift, cur.pos.y - parallax.y * 60 + drift * 0.3, cur.pos.z);
     camera.lookAt(cur.look);
-
-    // neon turns on with a flicker, then hums
-    const since = now - neonOnAt;
-    let neonLevel = 0;
-    if (since > 0) {
-      const flick = [[0, 1], [80, 0], [160, 1], [260, 0], [420, 1], [470, 0.2], [560, 1]];
-      neonLevel = since > 700 ? 0.94 + Math.sin(T * 50) * 0.02 + (Math.random() < 0.004 ? -0.5 : 0) : flick.reduce((v, [t, l]) => (since >= t ? l : v), 0);
-    }
-    neon.material.opacity = neonLevel;
-    neonLight.intensity = neonLevel * 1.4;
 
     // hologram
     const brainHover = hovered?.userData?.hoverTarget === brain;
@@ -414,7 +386,7 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
     brain.position.y = 330 + Math.sin(T * 1.3) * 8;
     nodeMat.opacity = brainHover ? 1 : 0.85;
     edgeMat.opacity = (brainHover ? 0.55 : 0.3) + Math.sin(T * 3) * 0.04;
-    beam.material.opacity = 0.06 + Math.sin(T * 2.2) * 0.015 + (brainHover ? 0.04 : 0);
+    beam.material.opacity = 0.012 + Math.sin(T * 2.2) * 0.004 + (brainHover ? 0.02 : 0);
     ring.material.opacity = 0.75 + Math.sin(T * 4) * 0.2;
     pulses.forEach((p, i) => {
       p.t += dt * p.v * (brainHover ? 2.2 : 1);
@@ -437,14 +409,9 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
       s.g.scale.setScalar(THREE.MathUtils.lerp(s.g.scale.x, target, 0.15));
       s.g.position.y = TILE_Y + Math.sin(T * 1.4 + s.phase) * 10;
       s.g.rotation.y = THREE.MathUtils.lerp(s.g.rotation.y, on ? 0 : Math.sin(T * 0.8 + s.phase) * 0.18, 0.1);
-      s.halo.material.opacity = THREE.MathUtils.lerp(s.halo.material.opacity, on ? 0.9 : 0.18, 0.12);
-      s.tile.material[4].emissiveIntensity = on ? 0.55 : 0.25;
+      s.halo.material.opacity = THREE.MathUtils.lerp(s.halo.material.opacity, on ? 0.55 : 0.0, 0.12);
+      s.tile.material[4].emissiveIntensity = on ? 0.6 : 0.12;
     });
-
-    // portrait glow on hover
-    const pOn = hovered === photo;
-    portrait.scale.setScalar(THREE.MathUtils.lerp(portrait.scale.x, pOn ? 1.06 : 1, 0.15));
-    frameGlow.material.opacity = THREE.MathUtils.lerp(frameGlow.material.opacity, pOn ? 0.8 : 0.12, 0.12);
 
     // dust drift
     if (!reduceMotion) {
@@ -471,8 +438,7 @@ export function startScene({ stage, osEl, hud, leaveBtn }) {
   return {
     begin() {
       mode = "moving";
-      neonOnAt = performance.now() + 1500;
-      go(OVERVIEW, 3400, () => {
+      go(OVERVIEW, 5200, () => {
         mode = "overview";
         hud.textContent = idleHint;
         hud.classList.remove("hide");
@@ -551,22 +517,6 @@ function logoTexture(s) {
   });
 }
 
-function neonTexture() {
-  return canvasTex(2048, 616, (g, w) => {
-    const tube = (text, y, size, color, font) => {
-      g.font = `${size}px ${font}`; g.textAlign = "center"; g.textBaseline = "middle";
-      g.lineJoin = "round";
-      for (const [blur, alpha, lw] of [[60, 0.55, 10], [24, 0.85, 7], [6, 1, 4]]) {
-        g.shadowColor = color; g.shadowBlur = blur; g.globalAlpha = alpha;
-        g.strokeStyle = color; g.lineWidth = lw; g.strokeText(text, w / 2, y);
-      }
-      g.shadowBlur = 0; g.globalAlpha = 1; g.strokeStyle = "#ffffff"; g.lineWidth = 1.6; g.strokeText(text, w / 2, y);
-    };
-    tube("Ziad Mohamed", 220, 230, "#ff5fd2", '"Tilt Neon", "IBM Plex Sans", sans-serif');
-    tube("AI & ML Engineer", 470, 120, "#5ff3ff", '"Tilt Neon", "IBM Plex Sans", sans-serif');
-  });
-}
-
 function woodTexture() {
   const t = canvasTex(1024, 512, (g, w, h) => {
     g.fillStyle = "#8a5f3f"; g.fillRect(0, 0, w, h);
@@ -609,7 +559,7 @@ function notesTexture() {
     g.strokeStyle = "#3b4cc0"; g.lineWidth = 1.5;
     for (let i = 0; i < L.length - 1; i++) L[i][1].forEach((ya) => L[i + 1][1].forEach((yb) => { g.beginPath(); g.moveTo(L[i][0], ya); g.lineTo(L[i + 1][0], yb); g.stroke(); }));
     L.forEach(([x, ys]) => ys.forEach((y) => { g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); g.strokeStyle = "#141a33"; g.lineWidth = 2; g.stroke(); }));
-    g.fillStyle = "#e2483d"; g.font = "600 18px 'IBM Plex Sans', sans-serif"; g.fillText("verify before you trust", 40, 380);
+    g.fillStyle = "#55524d"; g.font = "600 18px 'IBM Plex Sans', sans-serif"; g.fillText("verify before you trust", 40, 380);
     g.fillStyle = "#9aa0b5";
     for (let i = 0; i < 6; i++) g.fillRect(24, 410 + i * 22, w - 48 - (i % 3) * 40, 5);
   });

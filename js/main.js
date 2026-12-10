@@ -1,15 +1,39 @@
 import { createOS } from "./os.js";
+import { createAmbience } from "./ambience.js";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const simple = params.has("simple") || small;
+const simple = params.has("simple");
+const phone = small && !simple; // phones get the room too, then read the desktop full screen
 
 const boot = document.getElementById("boot");
 const log = document.getElementById("boot-log");
 const startBox = document.getElementById("boot-start");
 const startBtn = document.getElementById("start-btn");
 const osEl = document.getElementById("os");
+const soundBtn = document.getElementById("sound");
+const sound = createAmbience();
+
+function paintSound() {
+  soundBtn.classList.toggle("muted", sound.muted);
+  soundBtn.setAttribute("aria-label", sound.muted ? "Turn sound on" : "Turn sound off");
+}
+soundBtn.addEventListener("click", () => { sound.toggle(); paintSound(); });
+paintSound();
+// browsers only allow sound after a click or key press
+const firstGesture = () => { if (!sound.muted) sound.start(); };
+addEventListener("pointerdown", firstGesture, { once: true });
+addEventListener("keydown", firstGesture, { once: true });
+// soft key and mouse clicks while using the computer
+osEl.addEventListener("pointerdown", () => sound.tick("mouse"));
+osEl.addEventListener("keydown", (e) => { if (!e.repeat) sound.tick("key"); });
+const clicks = (el) => { el.addEventListener("pointerdown", () => sound.tick("mouse")); el.addEventListener("keydown", (e) => { if (!e.repeat) sound.tick("key"); }); };
+
+// phone: a full-screen copy of the desktop that opens after the camera zooms in
+let phoneEl = null, phoneOS = null;
+function showPhoneOS() { phoneEl.hidden = false; requestAnimationFrame(() => phoneEl.classList.add("in")); }
+function hidePhoneOS() { phoneEl.classList.remove("in"); setTimeout(() => { phoneEl.hidden = true; }, 450); }
 
 const LINES = [
   "ZM-BIOS v2.7  (c) 2026 Ziad Mohamed",
@@ -28,6 +52,8 @@ const LINES = [
   "Mounting /home/ziad/projects ......................... <ok>",
   "",
   "<hl>Starting ZiadOS</hl>",
+  "",
+  "Sound on. Headphones recommended.",
 ];
 
 function render(lines) {
@@ -52,6 +78,7 @@ function startSimple() {
   boot.classList.add("gone");
   setTimeout(() => boot.remove(), 700);
   document.getElementById("stage").remove();
+  soundBtn.hidden = false;
 }
 
 async function start3D() {
@@ -64,9 +91,20 @@ async function start3D() {
       osEl,
       hud: document.getElementById("hud"),
       leaveBtn: document.getElementById("leave"),
+      phone,
+      onEnterScreen: showPhoneOS,
     });
     os.api = createOS(osEl, { getScale: scene.getScale, onShutdown: () => scene.zoomOut() });
-    scene.setOpenApp((id) => os.api.open(id));
+    if (phone) {
+      phoneEl = document.createElement("div");
+      phoneEl.className = "os compact phone-os"; phoneEl.hidden = true;
+      document.body.appendChild(phoneEl);
+      phoneOS = createOS(phoneEl, { onShutdown: () => { hidePhoneOS(); scene.zoomOut(); } });
+      clicks(phoneEl);
+      scene.setOpenApp((id) => phoneOS.open(id));
+    } else {
+      scene.setOpenApp((id) => os.api.open(id));
+    }
     os.api.open("about");
   } catch (err) {
     console.error("3D failed, falling back to the simple version", err);
@@ -90,6 +128,8 @@ async function start3D() {
   startBtn.addEventListener("click", () => {
     boot.classList.add("gone");
     setTimeout(() => boot.remove(), 700);
+    if (!sound.muted) sound.start();
+    soundBtn.hidden = false;
     scene && scene.begin && scene.begin();
   }, { once: true });
 })();
