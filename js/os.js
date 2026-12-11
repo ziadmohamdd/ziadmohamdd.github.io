@@ -1,6 +1,6 @@
 // ZiadOS: the desktop that runs on the computer in the 3D room.
 // Works inside the 3D monitor (CSS3D) and on its own, full screen, on phones.
-import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111530";
+import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111552";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -130,7 +130,7 @@ const APPS = {
               <div class="job-head"><h2>${esc(x.org)}</h2><span class="muted">${esc(x.when)}</span></div>
               <p class="job-role">${esc(x.role)} · ${esc(x.where)}</p>
               <p>${esc(x.text)}</p>
-              ${x.media ? `<div class="job-media">${x.media.map((m) => { const c = CERT_BY_ID[m]; return `<button class="btn small" data-open="certs" data-item="${m}">${c.kind === "photo" ? "View photo" : "View certificate"}</button>`; }).join("")}</div>` : ""}
+              ${x.media ? `<div class="job-media">${x.media.map((m) => { const c = CERT_BY_ID[m]; return `<button class="btn small" data-open="certs" data-item="${m}">${c.label || (c.kind === "photo" ? "View photo" : "View certificate")}</button>`; }).join("")}</div>` : ""}
             </li>`).join("")}
         </ol>
       </div>`;

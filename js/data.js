@@ -161,7 +161,7 @@ export const PROJECT_GROUPS = [
 }));
 
 export const EXPERIENCE = [
-  { when: "Jul to Sep 2025", role: "Data engineer intern, team lead", org: "IBM", where: "Egypt", media: ["ibm-orientation"],
+  { when: "Jul to Sep 2025", role: "Data engineer intern, team lead", org: "IBM", where: "Egypt", media: ["ibm-verification", "ibm-orientation"],
     text: "Led a cross-functional intern team on a data integration project. Built ETL/ELT pipelines in Python and SQL feeding one reporting layer, designed and ran a NoSQL database, added data-quality checks and logging, and built Power BI dashboards for the marketing and software teams." },
   { when: "Aug to Sep 2026", role: "AI engineer intern", org: "Information Technology Institute (ITI)", where: "Alexandria, Egypt (remote)", media: ["iti-certificate", "iti-ceremony"],
     text: "Intensive applied AI program: Python pipelines, YOLO object detection, NLP applications, LLMs and RAG, finished with an end-to-end capstone project." },
@@ -226,6 +226,7 @@ export const CERT_GROUPS = [
     { id: "iti-certificate", title: "Applied AI Development, Level 2", by: "Information Technology Institute", when: "Sep 2026" },
     { id: "iti-ceremony", title: "Receiving the ITI certificate", by: "Information Technology Institute", when: "Sep 2026", kind: "photo" },
     { id: "utokyo-gci", title: "GCI World, data science", by: "Matsuo-Iwasawa Lab, University of Tokyo", when: "Aug 2026" },
+    { id: "ibm-verification", title: "Internship verification letter, Data Engineer, Data Integration Intern", by: "IBM Egypt", when: "Sep 2025", label: "View verification letter" },
     { id: "ibm-orientation", title: "Orientation day at IBM", by: "IBM Egypt", when: "Jul 2025", kind: "photo" },
     { id: "cib-green-leap", title: "The Green Leap summer internship", by: "CIB Egypt", when: "Jul 2025" },
     { id: "depi-data-scientist", title: "Data Scientist track", by: "Digital Egypt Pioneers Initiative", when: "May 2025" },
