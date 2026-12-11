@@ -176,20 +176,20 @@ export const EXPERIENCE = [
 export const HONORS = [
   ["Research Science Institute", "Research scholar at MIT", "2022"],
   ["MIT $100K Entrepreneurship Competition", "International finalist", "2024"],
-  ["Intel ISEF", "National finalist", "2022"],
+  ["Intel ISEF", "National finalist", "2022", "esef"],
   ["Diamond Challenge", "3rd place internationally", "2022"],
-  ["Yale Young Global Scholars", "Ambassador", "2022"],
+  ["Yale Young Global Scholars", "Ambassador", "2022", "yygs"],
   ["John Bowman Memorial Contest", "1st place, Harvard Alumni GlobalWE", "2022"],
-  ["International Youth Math Challenge", "Bronze honour", "2022"],
+  ["International Youth Math Challenge", "Bronze honour", "2022", "iymc"],
   ["GRC Social Impact Essay", "Top 10", "2023"],
 ];
 
 export const BEYOND = [
   { name: "Leading and teaching", items: [
     "Speaker on getting started in AI, CPC E-JUST",
-    "Leadership program, Aspire Institute, 2025",
+    ["Leadership program, Aspire Institute, 2025", "aspire-leadership"],
     "Organizing committee, IEEE E-JUST Student Branch, 2024",
-    "Mentor and researcher, New York Academy of Sciences, 2021",
+    ["Mentor and researcher, New York Academy of Sciences, 2021", "nyas-junior-academy"],
   ]},
   { name: "Volunteering", items: [
     "Teaching staff, UNICEF",
@@ -197,24 +197,25 @@ export const BEYOND = [
     "Volunteer, Resala Charity Organization",
   ]},
   { name: "Building ventures", items: [
-    "Startup from idea to MVP, LaunchX, 2022",
-    "Investment banking job simulation, Forage, 2025",
+    ["Startup from idea to MVP, LaunchX, 2022", "launchx"],
+    ["Investment banking job simulation, Forage, 2025", "forage-investment-banking"],
   ]},
   { name: "Writing and culture", items: [
-    "International Japanese Studies summer program, Meijo University, 2025",
+    ["International Japanese Studies summer program, Meijo University, 2025", "meijo-summer"],
     "Scientific and creative writing program, Scrivener, 2024",
     "Competitive College Club, EducationUSA, 2022",
   ]},
   { name: "Courses and certificates", items: [
-    "IELTS, English level C1",
-    "Algebra 4.5 Level 4, AwesomeMath, 2025",
-    "Introduction to Modern AI, Cisco, 2025",
-    "Introduction to Data Science, Cisco, 2025",
-    "Python Essentials 1, Cisco, 2025",
-    "Python Programming Basics, MaharaTech (ITI), 2025",
-    "PowerPoint Specialist, Microsoft Office Training, 2022",
-    "TOFAS Mathematics, Level 3, 2021",
-    "International Online Physics Brawl, Charles University, 2020",
+    ["IELTS Academic, overall band 8.0, English level C1, 2024", "ielts"],
+    ["EF SET English Certificate, C2, 2025", "efset-english"],
+    ["Algebra 4.5 Level 4, AwesomeMath, 2025", "algebra"],
+    ["Introduction to Modern AI, Cisco, 2025", "cisco-ai"],
+    ["Introduction to Data Science, Cisco, 2025", "cisco-data-science"],
+    ["Python Essentials 1, Cisco, 2025", "cisco-python"],
+    ["Python Programming Basics, MaharaTech (ITI), 2025", "mahara-python"],
+    ["PowerPoint Specialist, Microsoft Office Training, 2022", "microsoft-powerpoint"],
+    ["TOFAS Mathematics, Level 3, 2021", "tofas"],
+    ["International Online Physics Brawl, Charles University, 2020", "fykos"],
   ]},
 ];
 
@@ -231,16 +232,24 @@ export const CERT_GROUPS = [
     { id: "aspire-leadership", title: "Aspire Leaders Program", by: "Aspire Institute", when: "Aug 2025" },
     { id: "meijo-summer", title: "Online Summer Program", by: "Meijo University", when: "Aug 2025" },
   ]},
-  { name: "Courses", items: [
+  { name: "Courses and tests", items: [
+    { id: "ielts", title: "IELTS Academic, overall 8.0 (C1)", by: "British Council", when: "Oct 2024" },
     { id: "cisco-ai", title: "Introduction to Modern AI", by: "Cisco Networking Academy", when: "Jul 2025" },
     { id: "cisco-data-science", title: "Introduction to Data Science", by: "Cisco Networking Academy", when: "Jul 2025" },
     { id: "cisco-python", title: "Python Essentials 1", by: "Cisco and OpenEDG Python Institute", when: "Mar 2025" },
     { id: "mahara-python", title: "Python Programming Basics", by: "Mahara-Tech, ITI", when: "Aug 2025" },
     { id: "forage-investment-banking", title: "Investment Banking Job Simulation", by: "J.P. Morgan on Forage", when: "Aug 2025" },
     { id: "algebra", title: "Algebra 4.5, Level 4", by: "AwesomeMath", when: "Aug 2025" },
+    { id: "microsoft-powerpoint", title: "Microsoft Office Specialist, PowerPoint", by: "Microsoft", when: "Mar 2022" },
     { id: "efset-english", title: "EF SET English, C2 Proficient", by: "EF SET", when: "Jun 2025" },
   ]},
+  { name: "Programs before university", items: [
+    { id: "yygs", title: "Yale Young Global Scholars", by: "Yale University", when: "Jul 2022" },
+    { id: "launchx", title: "LaunchX summer program, cofounder of Attuned", by: "LaunchX", when: "2022" },
+    { id: "nyas-junior-academy", title: "Mentor, The Junior Academy", by: "The New York Academy of Sciences", when: "2021 to 2022" },
+  ]},
   { name: "Competitions", items: [
+    { id: "esef", title: "Egypt Science and Engineering Fair, the national ISEF round", by: "Ministry of Education, Egypt", when: "2022" },
     { id: "iymc", title: "International Youth Math Challenge, Bronze Honour", by: "IYMC", when: "Dec 2022" },
     { id: "tofas", title: "TOFAS Mathematics, Level 3", by: "SPRIX", when: "Jun 2021" },
     { id: "fykos", title: "Online Physics Brawl, team certificate", by: "FYKOS, Charles University", when: "Nov 2020" },

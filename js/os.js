@@ -1,6 +1,6 @@
 // ZiadOS: the desktop that runs on the computer in the 3D room.
 // Works inside the 3D monitor (CSS3D) and on its own, full screen, on phones.
-import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111518";
+import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111530";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -30,6 +30,8 @@ const I = {
 
 const CERT_LIST = CERT_GROUPS.flatMap((g) => g.items);
 const CERT_BY_ID = Object.fromEntries(CERT_LIST.map((c) => [c.id, c]));
+// a small "View" button that opens a certificate in the Certificates app
+const certBtn = (id) => (id && CERT_BY_ID[id] ? `<button class="view-cert" data-open="certs" data-item="${id}" aria-label="View certificate: ${esc(CERT_BY_ID[id].title)}">View</button>` : "");
 
 // ---------- apps ----------
 const APPS = {
@@ -138,7 +140,7 @@ const APPS = {
     el.innerHTML = `
       <div class="pad">
         <ul class="honors">
-          ${HONORS.map(([n, w, y]) => `<li><span class="medal" aria-hidden="true"></span><div><b>${esc(n)}</b><span>${esc(w)}, ${esc(y)}</span></div></li>`).join("")}
+          ${HONORS.map(([n, w, y, c]) => `<li><span class="medal" aria-hidden="true"></span><div><b>${esc(n)}</b><span>${esc(w)}, ${esc(y)}</span></div>${certBtn(c)}</li>`).join("")}
         </ul>
       </div>`;
   }},
@@ -148,7 +150,7 @@ const APPS = {
       <div class="pad">
         <p class="muted">Leadership, volunteering, ventures, writing, and the courses along the way.</p>
         <div class="beyond">
-          ${BEYOND.map((g) => `<section><h2>${esc(g.name)}</h2><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></section>`).join("")}
+          ${BEYOND.map((g) => `<section><h2>${esc(g.name)}</h2><ul>${g.items.map((i) => { const [t, c] = Array.isArray(i) ? i : [i]; return `<li>${esc(t)}${certBtn(c)}</li>`; }).join("")}</ul></section>`).join("")}
         </div>
       </div>`;
   }},
