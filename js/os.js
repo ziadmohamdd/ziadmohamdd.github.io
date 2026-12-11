@@ -1,6 +1,6 @@
 // ZiadOS: the desktop that runs on the computer in the 3D room.
 // Works inside the 3D monitor (CSS3D) and on its own, full screen, on phones.
-import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS } from "./data.js?v=202612111511";
+import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111518";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -21,11 +21,15 @@ const I = {
   experience: `<svg viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="22" rx="2" fill="#3b4cc0" stroke="#141a33" stroke-width="2"/><path d="M15 12V8h10v4" fill="none" stroke="#141a33" stroke-width="2"/><path d="M5 21h30" stroke="#141a33" stroke-width="2"/><rect x="17" y="18" width="6" height="6" fill="#ffb238" stroke="#141a33" stroke-width="2"/></svg>`,
   honors: `<svg viewBox="0 0 40 40"><path d="M12 6h16v10a8 8 0 0 1-16 0z" fill="#ffb238" stroke="#141a33" stroke-width="2"/><path d="M12 9H6v3a6 6 0 0 0 6 6M28 9h6v3a6 6 0 0 1-6 6" fill="none" stroke="#141a33" stroke-width="2"/><path d="M20 24v6M13 34h14v-4H13z" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/></svg>`,
   beyond: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M20 6c-5 5-5 23 0 28M20 6c5 5 5 23 0 28M7 15h26M7 25h26" fill="none" stroke="#141a33" stroke-width="2"/><circle cx="29" cy="11" r="4" fill="#e2483d" stroke="#141a33" stroke-width="2"/></svg>`,
+  certs: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="23" rx="1.5" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M9 13h14M9 18h10M9 23h8" stroke="#141a33" stroke-width="2"/><path d="M26 27l-2 9 4-2 4 2-2-9" fill="#e2483d" stroke="#141a33" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="22" r="6" fill="#ffb238" stroke="#141a33" stroke-width="2"/></svg>`,
   contact: `<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="2" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M5 11l15 11 15-11" fill="none" stroke="#141a33" stroke-width="2"/><circle cx="32" cy="10" r="5" fill="#e2483d" stroke="#141a33" stroke-width="2"/></svg>`,
   resume: `<svg viewBox="0 0 40 40"><path d="M9 4h16l7 7v25H9z" fill="#fff" stroke="#141a33" stroke-width="2"/><path d="M25 4v7h7" fill="none" stroke="#141a33" stroke-width="2"/><rect x="7" y="22" width="20" height="9" fill="#e2483d" stroke="#141a33" stroke-width="2"/><text x="17" y="29.5" font-size="7" font-family="monospace" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></svg>`,
   terminal: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" rx="2" fill="#141a33" stroke="#141a33" stroke-width="2"/><path d="M10 16l5 4-5 4" fill="none" stroke="#7CFFB2" stroke-width="2.5"/><path d="M18 25h10" stroke="#7CFFB2" stroke-width="2.5"/></svg>`,
   eeg: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" rx="2" fill="#f4f1e6" stroke="#141a33" stroke-width="2"/><path d="M7 20h6l2-6 3 12 3-15 3 13 2-4h7" fill="none" stroke="#e2483d" stroke-width="2"/></svg>`,
 };
+
+const CERT_LIST = CERT_GROUPS.flatMap((g) => g.items);
+const CERT_BY_ID = Object.fromEntries(CERT_LIST.map((c) => [c.id, c]));
 
 // ---------- apps ----------
 const APPS = {
@@ -124,6 +128,7 @@ const APPS = {
               <div class="job-head"><h2>${esc(x.org)}</h2><span class="muted">${esc(x.when)}</span></div>
               <p class="job-role">${esc(x.role)} · ${esc(x.where)}</p>
               <p>${esc(x.text)}</p>
+              ${x.media ? `<div class="job-media">${x.media.map((m) => { const c = CERT_BY_ID[m]; return `<button class="btn small" data-open="certs" data-item="${m}">${c.kind === "photo" ? "View photo" : "View certificate"}</button>`; }).join("")}</div>` : ""}
             </li>`).join("")}
         </ol>
       </div>`;
@@ -146,6 +151,70 @@ const APPS = {
           ${BEYOND.map((g) => `<section><h2>${esc(g.name)}</h2><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></section>`).join("")}
         </div>
       </div>`;
+  }},
+
+  certs: { title: "Certificates", icon: I.certs, size: [780, 580], render: (el, api, win, first) => {
+    el.innerHTML = `
+      <div class="pad certs">
+        <p class="muted">Certificates and photos from internships, courses and competitions. Click one to see it full size.</p>
+        ${CERT_GROUPS.map((g) => `
+          <section>
+            <h2>${esc(g.name)}</h2>
+            <ul class="cert-grid">
+              ${g.items.map((c) => `
+                <li><button class="cert${c.kind === "photo" ? " photo" : ""}" data-cert="${c.id}">
+                  <img src="assets/certificates/${c.id}-thumb.webp" alt="" loading="lazy">
+                  <b>${esc(c.title)}</b><span>${esc(c.by)}, ${esc(c.when)}</span>
+                </button></li>`).join("")}
+            </ul>
+          </section>`).join("")}
+      </div>
+      <div class="viewer" hidden>
+        <figure>
+          <img alt="">
+          <figcaption><b></b><span></span></figcaption>
+        </figure>
+        <button class="v-btn v-prev" aria-label="Previous"><svg viewBox="0 0 12 12"><path d="M8 2L4 6l4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button class="v-btn v-next" aria-label="Next"><svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button class="v-btn v-close" aria-label="Back to all certificates"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2"/></svg></button>
+        <span class="v-count"></span>
+      </div>`;
+    const viewer = el.querySelector(".viewer");
+    const img = viewer.querySelector("img");
+    let at = -1;
+    const show = (id) => {
+      at = CERT_LIST.findIndex((c) => c.id === id); if (at < 0) return;
+      const c = CERT_LIST[at];
+      img.src = `assets/certificates/${c.id}.webp`;
+      img.alt = c.title;
+      viewer.querySelector("figcaption b").textContent = c.title;
+      viewer.querySelector("figcaption span").textContent = `${c.by}, ${c.when}`;
+      viewer.querySelector(".v-count").textContent = `${at + 1} / ${CERT_LIST.length}`;
+      viewer.hidden = false;
+      el.scrollTop = 0; el.classList.add("viewing");
+      viewer.querySelector(".v-close").focus({ preventScroll: true });
+    };
+    const step = (d) => show(CERT_LIST[(at + d + CERT_LIST.length) % CERT_LIST.length].id);
+    const hide = () => {
+      viewer.hidden = true; el.classList.remove("viewing");
+      el.querySelector(`[data-cert="${CERT_LIST[at]?.id}"]`)?.focus({ preventScroll: false });
+    };
+    el.addEventListener("click", (e) => {
+      const card = e.target.closest(".cert"); if (card) return show(card.dataset.cert);
+      if (e.target.closest(".v-prev")) return step(-1);
+      if (e.target.closest(".v-next")) return step(1);
+      if (e.target.closest(".v-close") || e.target === viewer) return hide();
+    });
+    win.addEventListener("keydown", (e) => {
+      if (viewer.hidden) return;
+      if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
+      else if (e.key === "Escape") hide();
+      else return;
+      e.preventDefault();
+    });
+    if (first) show(first);
+    return { show };
   }},
 
   contact: { title: "Contact", icon: I.contact, size: [520, 420], render: (el) => {
@@ -261,7 +330,7 @@ const APPS = {
   }},
 };
 
-const DESKTOP_ORDER = ["about", "research", "projects", "experience", "honors", "beyond", "contact", "resume", "terminal", "eeg"];
+const DESKTOP_ORDER = ["about", "research", "projects", "experience", "certs", "honors", "beyond", "contact", "resume", "terminal", "eeg"];
 
 // ---------- the OS ----------
 export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {}) {
@@ -326,10 +395,10 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
     o.win.remove(); o.task.remove(); open.delete(id);
   }
 
-  function openApp(id) {
+  function openApp(id, arg) {
     const app = APPS[id]; if (!app) return;
     hideMenu();
-    if (open.has(id)) { const o = open.get(id); o.win.hidden = false; focus(id); return; }
+    if (open.has(id)) { const o = open.get(id); o.win.hidden = false; focus(id); if (arg) o.handle?.show?.(arg); return; }
 
     const win = document.createElement("section");
     win.className = "win";
@@ -365,7 +434,8 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
       else focus(id);
     });
     tasks.appendChild(task);
-    open.set(id, { win, task });
+    const entry = { win, task };
+    open.set(id, entry);
 
     win.addEventListener("pointerdown", () => focus(id));
     win.querySelector(".x").addEventListener("click", (e) => { e.stopPropagation(); close(id); });
@@ -375,10 +445,10 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
     dragify(win);
 
     win.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-open]"); if (b) openApp(b.dataset.open);
+      const b = e.target.closest("[data-open]"); if (b) openApp(b.dataset.open, b.dataset.item);
     });
 
-    app.render(win.querySelector(".win-body"), api, win);
+    entry.handle = app.render(win.querySelector(".win-body"), api, win, arg);
     focus(id);
   }
 

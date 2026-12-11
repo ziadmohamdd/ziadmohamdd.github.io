@@ -161,15 +161,15 @@ export const PROJECT_GROUPS = [
 }));
 
 export const EXPERIENCE = [
-  { when: "Jul to Sep 2025", role: "Data engineer intern, team lead", org: "IBM", where: "Egypt",
+  { when: "Jul to Sep 2025", role: "Data engineer intern, team lead", org: "IBM", where: "Egypt", media: ["ibm-orientation"],
     text: "Led a cross-functional intern team on a data integration project. Built ETL/ELT pipelines in Python and SQL feeding one reporting layer, designed and ran a NoSQL database, added data-quality checks and logging, and built Power BI dashboards for the marketing and software teams." },
-  { when: "Aug to Sep 2026", role: "AI engineer intern", org: "Information Technology Institute (ITI)", where: "Alexandria, Egypt (remote)",
+  { when: "Aug to Sep 2026", role: "AI engineer intern", org: "Information Technology Institute (ITI)", where: "Alexandria, Egypt (remote)", media: ["iti-certificate", "iti-ceremony"],
     text: "Intensive applied AI program: Python pipelines, YOLO object detection, NLP applications, LLMs and RAG, finished with an end-to-end capstone project." },
-  { when: "Apr to Aug 2026", role: "Data science program", org: "Matsuo-Iwasawa Lab, University of Tokyo", where: "Remote, GCI World",
+  { when: "Apr to Aug 2026", role: "Data science program", org: "Matsuo-Iwasawa Lab, University of Tokyo", where: "Remote, GCI World", media: ["utokyo-gci"],
     text: "A five-month program from the lab at the Graduate School of Engineering, covering the theory and practice of data science. Passed the final assessment." },
-  { when: "Jul 2025", role: "Summer intern, The Green Leap", org: "CIB Egypt", where: "Hybrid",
+  { when: "Jul 2025", role: "Summer intern, The Green Leap", org: "CIB Egypt", where: "Hybrid", media: ["cib-green-leap"],
     text: "One-month summer internship on sustainable finance and ESG, focused on using data for social good and on how AI can power new solutions in the field." },
-  { when: "Nov 2024 to May 2025", role: "Data scientist trainee", org: "Digital Egypt Pioneers Initiative (DEPI)", where: "Ministry of Communications and IT",
+  { when: "Nov 2024 to May 2025", role: "Data scientist trainee", org: "Digital Egypt Pioneers Initiative (DEPI)", where: "Ministry of Communications and IT", media: ["depi-data-scientist"],
     text: "National program covering data science, machine learning and applied AI." },
 ];
 
@@ -215,5 +215,34 @@ export const BEYOND = [
     "PowerPoint Specialist, Microsoft Office Training, 2022",
     "TOFAS Mathematics, Level 3, 2021",
     "International Online Physics Brawl, Charles University, 2020",
+  ]},
+];
+
+// Certificates and photos from LinkedIn, in assets/certificates (<id>.webp, <id>-thumb.webp).
+// kind "photo" is a picture of the moment rather than the paper itself.
+export const CERT_GROUPS = [
+  { name: "Internships and programs", items: [
+    { id: "iti-certificate", title: "Applied AI Development, Level 2", by: "Information Technology Institute", when: "Sep 2026" },
+    { id: "iti-ceremony", title: "Receiving the ITI certificate", by: "Information Technology Institute", when: "Sep 2026", kind: "photo" },
+    { id: "utokyo-gci", title: "GCI World, data science", by: "Matsuo-Iwasawa Lab, University of Tokyo", when: "Aug 2026" },
+    { id: "ibm-orientation", title: "Orientation day at IBM", by: "IBM Egypt", when: "Jul 2025", kind: "photo" },
+    { id: "cib-green-leap", title: "The Green Leap summer internship", by: "CIB Egypt", when: "Jul 2025" },
+    { id: "depi-data-scientist", title: "Data Scientist track", by: "Digital Egypt Pioneers Initiative", when: "May 2025" },
+    { id: "aspire-leadership", title: "Aspire Leaders Program", by: "Aspire Institute", when: "Aug 2025" },
+    { id: "meijo-summer", title: "Online Summer Program", by: "Meijo University", when: "Aug 2025" },
+  ]},
+  { name: "Courses", items: [
+    { id: "cisco-ai", title: "Introduction to Modern AI", by: "Cisco Networking Academy", when: "Jul 2025" },
+    { id: "cisco-data-science", title: "Introduction to Data Science", by: "Cisco Networking Academy", when: "Jul 2025" },
+    { id: "cisco-python", title: "Python Essentials 1", by: "Cisco and OpenEDG Python Institute", when: "Mar 2025" },
+    { id: "mahara-python", title: "Python Programming Basics", by: "Mahara-Tech, ITI", when: "Aug 2025" },
+    { id: "forage-investment-banking", title: "Investment Banking Job Simulation", by: "J.P. Morgan on Forage", when: "Aug 2025" },
+    { id: "algebra", title: "Algebra 4.5, Level 4", by: "AwesomeMath", when: "Aug 2025" },
+    { id: "efset-english", title: "EF SET English, C2 Proficient", by: "EF SET", when: "Jun 2025" },
+  ]},
+  { name: "Competitions", items: [
+    { id: "iymc", title: "International Youth Math Challenge, Bronze Honour", by: "IYMC", when: "Dec 2022" },
+    { id: "tofas", title: "TOFAS Mathematics, Level 3", by: "SPRIX", when: "Jun 2021" },
+    { id: "fykos", title: "Online Physics Brawl, team certificate", by: "FYKOS, Charles University", when: "Nov 2020" },
   ]},
 ];
