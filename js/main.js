@@ -1,5 +1,5 @@
-import { createOS } from "./os.js?v=202612111458";
-import { createAmbience } from "./ambience.js?v=202612111458";
+import { createOS } from "./os.js?v=202612111500";
+import { createAmbience } from "./ambience.js?v=202612111500";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
@@ -26,9 +26,11 @@ const firstGesture = () => { if (!sound.muted) sound.start(); };
 addEventListener("pointerdown", firstGesture, { once: true });
 addEventListener("keydown", firstGesture, { once: true });
 // soft key and mouse clicks while using the computer
-osEl.addEventListener("pointerdown", () => sound.tick("mouse"));
-osEl.addEventListener("keydown", (e) => { if (!e.repeat) sound.tick("key"); });
-const clicks = (el) => { el.addEventListener("pointerdown", () => sound.tick("mouse")); el.addEventListener("keydown", (e) => { if (!e.repeat) sound.tick("key"); }); };
+const clicks = (el) => {
+  el.addEventListener("pointerdown", () => sound.tick("mouse"));
+  el.addEventListener("keydown", (e) => { if (!e.repeat) sound.tick("key"); });
+};
+clicks(osEl);
 
 // phone: a full-screen copy of the desktop that opens after the camera zooms in
 let phoneEl = null, phoneOS = null;
@@ -84,7 +86,7 @@ function startSimple() {
 async function start3D() {
   let scene;
   try {
-    const { startScene } = await import("./scene.js?v=202612111458");
+    const { startScene } = await import("./scene.js?v=202612111500");
     const os = { api: null };
     scene = startScene({
       stage: document.getElementById("stage"),

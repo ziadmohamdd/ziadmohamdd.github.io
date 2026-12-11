@@ -72,7 +72,6 @@ button { font: inherit; color: inherit; }
 }
 .social:hover::after, .social:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .social, .social::after { transition: none; } }
-@keyframes blink { 50% { border-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .boot-start button { animation: none; } }
 
 /* ---------- 3D stage ---------- */
@@ -81,22 +80,31 @@ button { font: inherit; color: inherit; }
 #stage .gl { pointer-events: none; }
 #stage.pointer { cursor: pointer; }
 
+/* terminal-style labels, matching the boot screen */
 .hud {
   position: fixed; z-index: 20; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
-  font-size: 14px; color: #bdbbb5; background: rgba(8, 8, 9, .72);
-  padding: .55rem 1rem; border-radius: 999px; pointer-events: none;
-  transition: opacity .4s;
+  font-family: var(--mono); font-size: 15px; letter-spacing: .02em;
+  color: #e8e6e0; background: #000; border: 1px solid #3a3b3d;
+  padding: .6rem 1.1rem; box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+  pointer-events: none; transition: opacity .4s;
 }
+.hud::before { content: "> "; color: #a9b5a4; }
+.hud::after {
+  content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: .35em;
+  vertical-align: -.15em; background: #e8e6e0; animation: caret 1s steps(2) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hud::after { animation: none; } }
 .hud.hide { opacity: 0; }
 
 .leave {
   position: fixed; z-index: 20; top: 1rem; left: 1rem;
-  background: rgba(8, 8, 9, .8); color: #e2e0da; border: 1px solid #3a3b3d;
-  border-radius: 6px; padding: .5rem .9rem; font-size: 14px; cursor: pointer;
+  background: #000; color: #e8e6e0; border: 1px solid #3a3b3d;
+  padding: .5rem .9rem; font-family: var(--mono); font-size: 14px; cursor: pointer;
   transition: opacity .3s;
 }
 .leave[hidden] { display: block; opacity: 0; pointer-events: none; }
-.leave:hover { background: var(--blue); }
+.leave:hover, .leave:focus-visible { background: #e8e6e0; color: #000; }
 
 /* =========================================================
    ZiadOS
@@ -211,11 +219,6 @@ button { font: inherit; color: inherit; }
 /* about */
 .about { padding: 22px 26px 26px; }
 .about-head { display: flex; gap: 18px; align-items: center; }
-.monogram {
-  width: 84px; height: 84px; flex: none; display: grid; place-items: center;
-  background: var(--blue); color: #fff; border: 2px solid var(--ink); border-radius: 6px;
-  font-family: var(--pixel); font-size: 34px; box-shadow: 4px 4px 0 var(--ink);
-}
 .avatar {
   width: 104px; height: 104px; flex: none; object-fit: cover; object-position: 50% 20%;
   border: 2px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); background: #ccd;
@@ -345,7 +348,6 @@ button { font: inherit; color: inherit; }
   font-weight: 700; cursor: pointer;
 }
 .start.on, .start:hover { background: var(--amber); }
-.start-logo { background: var(--blue); color: #fff; font-family: var(--pixel); font-size: 12px; padding: 3px 5px; border-radius: 3px; border: 1.5px solid var(--ink); }
 .tasks { flex: 1; display: flex; gap: 6px; overflow: hidden; min-width: 0; }
 .task {
   display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; min-width: 0; max-width: 180px;
@@ -430,19 +432,3 @@ button { font: inherit; color: inherit; }
 /* the wallpaper logo drifts against the cursor for a sense of depth */
 .wallmark { transform: translate(calc((var(--mx, .5) - .5) * -36px), calc((var(--my, .5) - .5) * -22px)); transition: transform .35s ease-out; }
 @media (prefers-reduced-motion: reduce) { .wallmark { transform: none; } }
-
-/* terminal-style labels, matching the boot screen */
-.hud, #stage.studio ~ .hud {
-  font-family: var(--mono); font-size: 15px; letter-spacing: .02em;
-  color: #e8e6e0; background: #000; border: 1px solid #3a3b3d; border-radius: 0;
-  padding: .6rem 1.1rem; box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
-}
-.hud::before { content: "> "; color: #a9b5a4; }
-.hud::after {
-  content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: .35em;
-  vertical-align: -.15em; background: #e8e6e0; animation: caret 1s steps(2) infinite;
-}
-@keyframes caret { 50% { opacity: 0; } }
-.leave { font-family: var(--mono); background: #000; border-radius: 0; color: #e8e6e0; }
-.leave:hover, .leave:focus-visible { background: #e8e6e0; color: #000; }
-@media (prefers-reduced-motion: reduce) { .hud::after { animation: none; } }
