@@ -31,7 +31,16 @@ button { font: inherit; color: inherit; }
   transition: opacity .6s ease;
 }
 .boot.gone { opacity: 0; pointer-events: none; }
-.boot-log { white-space: pre-wrap; margin: 0; flex: 1; overflow: hidden; }
+/* the newest lines stay in view; older ones slide off the top and fade, never cut mid-line */
+.boot-log {
+  white-space: pre-wrap; margin: 0 0 1.2rem; flex: 1; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.boot-log > div { flex: none; }
+.boot-log.clipped {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3.5em);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 3.5em);
+}
 .boot-log .ok { color: var(--green); }
 .boot-log .hl { color: var(--amber); }
 .boot-start {

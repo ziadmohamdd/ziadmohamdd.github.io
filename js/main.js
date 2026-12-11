@@ -1,5 +1,5 @@
-import { createOS } from "./os.js?v=202612111501";
-import { createAmbience } from "./ambience.js?v=202612111501";
+import { createOS } from "./os.js?v=202612111508";
+import { createAmbience } from "./ambience.js?v=202612111508";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
@@ -59,10 +59,12 @@ const LINES = [
 ];
 
 function render(lines) {
-  log.innerHTML = lines.map((l) => l
+  log.innerHTML = "<div>" + lines.map((l) => l
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/&lt;ok&gt;/g, '<span class="ok">OK</span>')
-    .replace(/&lt;hl&gt;(.*)&lt;\/hl&gt;/, '<span class="hl">$1</span>')).join("\n");
+    .replace(/&lt;hl&gt;(.*)&lt;\/hl&gt;/, '<span class="hl">$1</span>')).join("\n") + "</div>";
+  // fade the top only when older lines are actually scrolled out of view
+  log.classList.toggle("clipped", log.firstChild.offsetHeight > log.clientHeight);
 }
 
 async function typeBoot() {
@@ -86,7 +88,7 @@ function startSimple() {
 async function start3D() {
   let scene;
   try {
-    const { startScene } = await import("./scene.js?v=202612111501");
+    const { startScene } = await import("./scene.js?v=202612111508");
     const os = { api: null };
     scene = startScene({
       stage: document.getElementById("stage"),
