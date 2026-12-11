@@ -25,7 +25,7 @@ export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterS
   gl.domElement.className = "gl";
   gl.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 2));
   gl.shadowMap.enabled = true;
-  gl.shadowMap.type = THREE.PCFSoftShadowMap;
+  gl.shadowMap.type = THREE.PCFShadowMap;
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = 1.0;
   stage.appendChild(gl.domElement);
@@ -260,7 +260,7 @@ export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterS
 
   // ---------- loop ----------
   const zero = new THREE.Vector2(), UP = new THREE.Vector3(0, 1, 0), orbit = new THREE.Vector3();
-  gl.setAnimationLoop((now) => {
+  const loop = (now) => {
     if (tween) {
       const t = Math.min(1, (now - tween.t0) / tween.ms), k = ease(t);
       cur.pos.lerpVectors(tween.from.pos, tween.to.pos, k);
@@ -276,7 +276,8 @@ export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterS
     led.material.color.setHex(Math.sin(now / 600) > -0.6 ? 0x3ddc84 : 0x1d6b40);
     gl.render(scene, camera);
     css.render(scene, camera);
-  });
+  };
+  gl.setAnimationLoop(loop);
 
   return {
     begin() {
@@ -289,6 +290,9 @@ export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterS
     },
     zoomIn, zoomOut,
     setOpenApp(fn) { openApp = fn; },
+    // phones: stop drawing the room while the full-screen desktop covers it
+    pause() { gl.setAnimationLoop(null); stage.classList.add("away"); },
+    resume() { stage.classList.remove("away"); gl.setAnimationLoop(loop); },
     getScale: () => SCREEN_PX.w / osEl.getBoundingClientRect().width,
   };
 }

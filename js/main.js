@@ -1,5 +1,5 @@
-import { createOS } from "./os.js?v=202612111552";
-import { createAmbience } from "./ambience.js?v=202612111552";
+import { createOS } from "./os.js?v=202612111613";
+import { createAmbience } from "./ambience.js?v=202612111613";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
@@ -33,9 +33,17 @@ const clicks = (el) => {
 clicks(osEl);
 
 // phone: a full-screen copy of the desktop that opens after the camera zooms in
-let phoneEl = null, phoneOS = null;
-function showPhoneOS() { phoneEl.hidden = false; requestAnimationFrame(() => phoneEl.classList.add("in")); }
-function hidePhoneOS() { phoneEl.classList.remove("in"); setTimeout(() => { phoneEl.hidden = true; }, 450); }
+let phoneEl = null, phoneOS = null, room = null;
+function showPhoneOS() {
+  phoneEl.hidden = false;
+  requestAnimationFrame(() => phoneEl.classList.add("in"));
+  setTimeout(() => { if (phoneEl.classList.contains("in")) room.pause(); }, 450);
+}
+function hidePhoneOS() {
+  room.resume();
+  phoneEl.classList.remove("in");
+  setTimeout(() => { phoneEl.hidden = true; }, 450);
+}
 
 const LINES = [
   "ZM-BIOS v2.7  (c) 2026 Ziad Mohamed",
@@ -89,7 +97,7 @@ function startSimple() {
 async function start3D() {
   let scene;
   try {
-    const { startScene } = await import("./scene.js?v=202612111552");
+    const { startScene } = await import("./scene.js?v=202612111613");
     const os = { api: null };
     scene = startScene({
       stage: document.getElementById("stage"),
@@ -99,6 +107,7 @@ async function start3D() {
       phone,
       onEnterScreen: showPhoneOS,
     });
+    room = scene;
     os.api = createOS(osEl, { getScale: scene.getScale, onShutdown: () => scene.zoomOut() });
     if (phone) {
       phoneEl = document.createElement("div");
@@ -126,15 +135,16 @@ async function start3D() {
   }
   const typing = typeBoot();
   const scenePromise = start3D();
-  await typing;
-  startBox.classList.add("ready");
-  startBtn.focus();
-  const scene = await scenePromise;
-  startBtn.addEventListener("click", () => {
+  // listen right away, so a click made while the room is still loading is not lost
+  startBtn.addEventListener("click", async () => {
+    if (!sound.muted) sound.start();
+    const scene = await scenePromise;
     boot.classList.add("gone");
     setTimeout(() => boot.remove(), 700);
-    if (!sound.muted) sound.start();
     soundBtn.hidden = false;
     scene && scene.begin && scene.begin();
   }, { once: true });
+  await typing;
+  startBox.classList.add("ready");
+  startBtn.focus();
 })();

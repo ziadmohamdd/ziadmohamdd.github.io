@@ -1,6 +1,6 @@
 // ZiadOS: the desktop that runs on the computer in the 3D room.
 // Works inside the 3D monitor (CSS3D) and on its own, full screen, on phones.
-import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111552";
+import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111613";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 

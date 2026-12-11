@@ -96,6 +96,7 @@ button { font: inherit; color: inherit; }
   color: #e8e6e0; background: #000; border: 1px solid #3a3b3d;
   padding: .6rem 1.1rem; box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
   pointer-events: none; transition: opacity .4s;
+  white-space: nowrap; /* "Tap the computer" stays on one line on phones */
 }
 .hud::before { content: "> "; color: #a9b5a4; }
 .hud::after {
@@ -138,11 +139,13 @@ button { font: inherit; color: inherit; }
 
 .desk { position: relative; flex: 1; min-height: 0; }
 
-/* wallpaper mark */
+/* wallpaper mark: it drifts against the cursor for a sense of depth */
 .wallmark {
   position: absolute; right: 48px; bottom: 36px; text-align: right;
   color: rgba(230, 228, 222, .10); pointer-events: none;
+  transform: translate(calc((var(--mx, .5) - .5) * -36px), calc((var(--my, .5) - .5) * -22px)); transition: transform .35s ease-out;
 }
+@media (prefers-reduced-motion: reduce) { .wallmark { transform: none; } }
 .wallmark b { display: block; font-family: var(--pixel); font-weight: 400; font-size: 64px; line-height: 1; }
 .wallmark span { font-size: 18px; letter-spacing: .02em; }
 .wallmark::before { /* an EEG trace drawn across the wallpaper */
@@ -471,7 +474,10 @@ button { font: inherit; color: inherit; }
 .sound.muted .off { display: inline; }
 
 /* phones: the desktop opens full screen after the zoom */
-.phone-os { position: fixed; inset: 0; z-index: 40; opacity: 0; transition: opacity .45s ease; }
+.phone-os { position: fixed; inset: 0; z-index: 40; opacity: 0; transition: opacity .45s ease; overscroll-behavior: none; }
+.phone-os .win-body, .phone-os .icons { overscroll-behavior: contain; }
+/* while the phone desktop is open the room underneath is hidden, so nothing can flicker through */
+#stage.away { visibility: hidden; }
 .phone-os.in { opacity: 1; }
 .phone-os[hidden] { display: none; }
 @media (max-width: 760px), (max-height: 480px) {
@@ -494,6 +500,3 @@ body.simple .sound { top: auto; bottom: 64px; right: 10px; width: 36px; height: 
 /* the studio backdrop behind the desk diorama */
 #stage.studio { background: radial-gradient(ellipse 70% 65% at 50% 55%, #f4f3f0 0%, #dddcd8 55%, #b4b3af 100%); }
 
-/* the wallpaper logo drifts against the cursor for a sense of depth */
-.wallmark { transform: translate(calc((var(--mx, .5) - .5) * -36px), calc((var(--my, .5) - .5) * -22px)); transition: transform .35s ease-out; }
-@media (prefers-reduced-motion: reduce) { .wallmark { transform: none; } }
