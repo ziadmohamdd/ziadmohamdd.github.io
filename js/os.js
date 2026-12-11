@@ -1,6 +1,6 @@
 // ZiadOS: the desktop that runs on the computer in the 3D room.
 // Works inside the 3D monitor (CSS3D) and on its own, full screen, on phones.
-import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111613";
+import { PROFILE, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, SKILLS, CERT_GROUPS } from "./data.js?v=202612111617";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -386,15 +386,18 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
 
   const compact = () => root.classList.contains("compact");
 
+  // a full-screen window hides the icons, so phone browsers can't paint them over it while scrolling
+  const syncCovered = () => root.classList.toggle("covered", [...open.values()].some((v) => !v.win.hidden));
   function focus(id) {
     const o = open.get(id); if (!o) return;
     o.win.style.zIndex = ++z;
     open.forEach((v, k) => { v.win.classList.toggle("active", k === id); v.task.classList.toggle("on", k === id && !v.win.hidden); });
+    syncCovered();
   }
 
   function close(id) {
     const o = open.get(id); if (!o) return;
-    o.win.remove(); o.task.remove(); open.delete(id);
+    o.win.remove(); o.task.remove(); open.delete(id); syncCovered();
   }
 
   function openApp(id, arg) {
@@ -432,7 +435,7 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
     task.innerHTML = `${app.icon}<span>${esc(app.title)}</span>`;
     task.addEventListener("click", () => {
       if (win.hidden) { win.hidden = false; focus(id); }
-      else if (win.classList.contains("active")) { win.hidden = true; task.classList.remove("on"); }
+      else if (win.classList.contains("active")) { win.hidden = true; task.classList.remove("on"); syncCovered(); }
       else focus(id);
     });
     tasks.appendChild(task);
@@ -441,7 +444,7 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
 
     win.addEventListener("pointerdown", () => focus(id));
     win.querySelector(".x").addEventListener("click", (e) => { e.stopPropagation(); close(id); });
-    win.querySelector(".min").addEventListener("click", (e) => { e.stopPropagation(); win.hidden = true; task.classList.remove("on"); });
+    win.querySelector(".min").addEventListener("click", (e) => { e.stopPropagation(); win.hidden = true; task.classList.remove("on"); syncCovered(); });
     win.querySelector(".max").addEventListener("click", (e) => { e.stopPropagation(); win.classList.toggle("maxed"); });
     win.querySelector(".win-bar").addEventListener("dblclick", () => win.classList.toggle("maxed"));
     dragify(win);

@@ -441,6 +441,8 @@ button { font: inherit; color: inherit; }
 /* ---------- compact (phones, simple version) ---------- */
 .os.compact .icons { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); width: auto; padding: 14px 8px; }
 .os.compact .icon { width: auto; }
+.os.compact.covered .icons, .os.compact.covered .wallmark { visibility: hidden; }
+.os.compact .wins { z-index: 2; }
 .os.compact .wallmark { left: 0; right: 0; text-align: center; bottom: 24px; }
 .os.compact .wallmark b { font-size: 40px; }
 .os.compact .wallmark::before { width: 90%; right: 5%; }
