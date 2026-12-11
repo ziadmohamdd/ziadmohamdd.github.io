@@ -294,6 +294,17 @@ export function createOS(root, { getScale = () => 1, onShutdown = () => {} } = {
       </div>
     </div>`;
 
+  // a soft light follows the cursor across the wallpaper, the logo drifts the other way
+  let raf = 0;
+  root.addEventListener("pointermove", (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = root.getBoundingClientRect();
+      root.style.setProperty("--mx", ((e.clientX - r.left) / r.width).toFixed(3));
+      root.style.setProperty("--my", ((e.clientY - r.top) / r.height).toFixed(3));
+    });
+  });
   const desk = root.querySelector(".desk");
   const wins = root.querySelector(".wins");
   const tasks = root.querySelector(".tasks");

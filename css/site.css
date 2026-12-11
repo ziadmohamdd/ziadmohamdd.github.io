@@ -106,6 +106,7 @@ button { font: inherit; color: inherit; }
   width: 1280px; height: 800px;
   font-family: var(--ui); font-size: 15px; color: var(--ink);
   background:
+    radial-gradient(520px circle at calc(var(--mx, .5) * 100%) calc(var(--my, .5) * 100%), rgba(255, 255, 255, .085), transparent 70%),
     radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, .045), transparent 65%),
     #17181a;
   display: flex; flex-direction: column;
@@ -426,3 +427,7 @@ button { font: inherit; color: inherit; }
 /* the studio backdrop behind the desk diorama */
 #stage.studio { background: radial-gradient(ellipse 70% 65% at 50% 55%, #f4f3f0 0%, #dddcd8 55%, #b4b3af 100%); }
 #stage.studio ~ .hud { background: rgba(28, 29, 31, .78); color: #f0eee9; }
+
+/* the wallpaper logo drifts against the cursor for a sense of depth */
+.wallmark { transform: translate(calc((var(--mx, .5) - .5) * -36px), calc((var(--my, .5) - .5) * -22px)); transition: transform .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .wallmark { transform: none; } }

@@ -242,6 +242,7 @@ export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterS
     stage.classList.remove("pointer");
     zoomIn(null);
   });
+  stage.addEventListener("pointerleave", () => parallaxT.set(0, 0));
   leaveBtn.addEventListener("click", zoomOut);
   addEventListener("keydown", (e) => { if (e.key === "Escape") zoomOut(); });
 
@@ -258,7 +259,7 @@ export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterS
   resize();
 
   // ---------- loop ----------
-  const zero = new THREE.Vector2();
+  const zero = new THREE.Vector2(), UP = new THREE.Vector3(0, 1, 0), orbit = new THREE.Vector3();
   gl.setAnimationLoop((now) => {
     if (tween) {
       const t = Math.min(1, (now - tween.t0) / tween.ms), k = ease(t);
@@ -266,8 +267,11 @@ export function startScene({ stage, osEl, hud, leaveBtn, phone = false, onEnterS
       cur.look.lerpVectors(tween.from.look, tween.to.look, k);
       if (t === 1) { const d = tween.done; tween = null; d && d(); }
     }
-    parallax.lerp(mode === "overview" && !reduceMotion ? parallaxT : zero, 0.12);
-    camera.position.set(cur.pos.x + parallax.x * 90, cur.pos.y - parallax.y * 45, cur.pos.z);
+    parallax.lerp(mode === "overview" && !reduceMotion ? parallaxT : zero, 0.08);
+    // the mouse swings the camera around the desk, like walking around it
+    orbit.copy(cur.pos).sub(cur.look).applyAxisAngle(UP, -parallax.x * 0.32);
+    camera.position.copy(cur.look).add(orbit);
+    camera.position.y -= parallax.y * 420;
     camera.lookAt(cur.look);
     led.material.color.setHex(Math.sin(now / 600) > -0.6 ? 0x3ddc84 : 0x1d6b40);
     gl.render(scene, camera);
