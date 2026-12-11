@@ -423,6 +423,8 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px), (max-height: 480px) {
   .sound { top: auto; bottom: 64px; right: 10px; width: 36px; height: 36px; }
 }
+/* in the simple version the sound button sits above the taskbar, clear of window buttons */
+body.simple .sound { top: auto; bottom: 64px; right: 10px; width: 36px; height: 36px; }
 
 /* the photo, used inside the computer */
 .ico-photo { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 2px solid #e8e6e0; box-shadow: 2px 2px 0 rgba(0,0,0,.35); }

@@ -1,5 +1,5 @@
-import { createOS } from "./os.js?v=202612111508";
-import { createAmbience } from "./ambience.js?v=202612111508";
+import { createOS } from "./os.js?v=202612111511";
+import { createAmbience } from "./ambience.js?v=202612111511";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
@@ -78,6 +78,7 @@ async function typeBoot() {
 
 function startSimple() {
   osEl.classList.add("compact");
+  document.body.classList.add("simple");
   createOS(osEl, { onShutdown: () => location.reload() });
   boot.classList.add("gone");
   setTimeout(() => boot.remove(), 700);
@@ -88,7 +89,7 @@ function startSimple() {
 async function start3D() {
   let scene;
   try {
-    const { startScene } = await import("./scene.js?v=202612111508");
+    const { startScene } = await import("./scene.js?v=202612111511");
     const os = { api: null };
     scene = startScene({
       stage: document.getElementById("stage"),

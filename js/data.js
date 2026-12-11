@@ -167,6 +167,8 @@ export const EXPERIENCE = [
     text: "Intensive applied AI program: Python pipelines, YOLO object detection, NLP applications, LLMs and RAG, finished with an end-to-end capstone project." },
   { when: "Apr to Aug 2026", role: "Data science program", org: "Matsuo-Iwasawa Lab, University of Tokyo", where: "Remote, GCI World",
     text: "A five-month program from the lab at the Graduate School of Engineering, covering the theory and practice of data science. Passed the final assessment." },
+  { when: "Jul 2025", role: "Summer intern, The Green Leap", org: "CIB Egypt", where: "Hybrid",
+    text: "One-month summer internship on sustainable finance and ESG, focused on using data for social good and on how AI can power new solutions in the field." },
   { when: "Nov 2024 to May 2025", role: "Data scientist trainee", org: "Digital Egypt Pioneers Initiative (DEPI)", where: "Ministry of Communications and IT",
     text: "National program covering data science, machine learning and applied AI." },
 ];
@@ -196,7 +198,6 @@ export const BEYOND = [
   ]},
   { name: "Building ventures", items: [
     "Startup from idea to MVP, LaunchX, 2022",
-    "Sustainable finance and ESG, CIB Egypt \"The Green Leap\", 2025",
     "Investment banking job simulation, Forage, 2025",
   ]},
   { name: "Writing and culture", items: [
