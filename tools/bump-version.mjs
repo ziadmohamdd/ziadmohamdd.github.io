@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const v = new Date().toISOString().replace(/\D/g, "").slice(0, 12);
-const files = ["index.html", "js/main.js", "js/os.js", "cv/index.html", "cv/cv.js"];
+const files = ["index.html", "js/main.js", "js/os.js", "website/index.html", "website/cv.js"];
 const local = /((?:href|src)="(?:(?:css|js)\/)?[\w-]+\.(?:css|js)|from "\.{1,2}\/(?:js\/)?[\w-]+\.js|import\("\.\/[\w-]+\.js)(?:\?v=\d+)?"/g;
 
 for (const f of files) {
