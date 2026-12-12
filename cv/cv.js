@@ -1,5 +1,5 @@
 // The professional one-page version. Everything comes from the same data file as the 3D site.
-import { PROFILE, SKILLS, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, CERT_GROUPS } from "../js/data.js?v=202612121407";
+import { PROFILE, SKILLS, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, CERT_GROUPS } from "../js/data.js?v=202612121408";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const CERTS = Object.fromEntries(CERT_GROUPS.flatMap((g) => g.items).map((c) => [c.id, c]));
@@ -71,12 +71,12 @@ function about() {
     <dl class="facts">${PROFILE.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`);
 }
 
-// newest first, by the month each role ended
+// IBM always first, then the rest newest first, by the month each role ended
 const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec";
 const ended = (when) => { const m = [...when.matchAll(/([A-Z][a-z]{2}) (\d{4})/g)].pop(); return m ? +m[2] * 12 + MONTHS.indexOf(m[1]) / 3 : 0; };
 
 function experience() {
-  const jobs = [...EXPERIENCE].sort((a, b) => ended(b.when) - ended(a.when));
+  const jobs = [...EXPERIENCE].sort((a, b) => (b.org === "IBM") - (a.org === "IBM") || ended(b.when) - ended(a.when));
   return section("experience", "Experience", `<ol class="timeline">${jobs.map((e) => `
     <li>
       <p class="when">${esc(e.when)}</p>
