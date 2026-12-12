@@ -1,5 +1,5 @@
 // The professional one-page version. Everything comes from the same data file as the 3D site.
-import { PROFILE, SKILLS, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, CERT_GROUPS } from "../js/data.js?v=202612121402";
+import { PROFILE, SKILLS, PAPERS, PROJECT_GROUPS, EXPERIENCE, HONORS, BEYOND, CERT_GROUPS } from "../js/data.js?v=202612121407";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const CERTS = Object.fromEntries(CERT_GROUPS.flatMap((g) => g.items).map((c) => [c.id, c]));

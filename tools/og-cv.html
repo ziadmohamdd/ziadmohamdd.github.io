@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Source of assets/og-cv.jpg, the link preview for /cv/. Open at 1200x630 and screenshot to regenerate. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #fbfbfa; color: #16191d; font-family: "IBM Plex Sans", sans-serif;
+    display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 64px; padding: 0 96px; box-sizing: border-box;
+    border-top: 10px solid #1f5f8b;
+  }
+  img { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; }
+  h1 { font: 600 84px/1 "Source Serif 4", serif; margin: 0; letter-spacing: -.015em; }
+  svg { display: block; width: 420px; height: 40px; margin: 18px 0 20px; fill: none; stroke: #1f5f8b; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .role { font-size: 36px; font-weight: 500; margin: 0 0 22px; }
+  .line { font-size: 26px; color: #59616b; margin: 0 0 6px; }
+  .url { font-size: 24px; color: #1f5f8b; margin: 34px 0 0; font-weight: 500; }
+</style>
+</head>
+<body>
+  <img src="../assets/ziad.webp" alt="">
+  <div>
+    <h1>Ziad Mohamed</h1>
+    <svg viewBox="0 0 240 28" preserveAspectRatio="none" id="t"><polyline/></svg>
+    <p class="role">AI & ML engineer</p>
+    <p class="line">Internships at IBM, ITI and the University of Tokyo</p>
+    <p class="line">6 AI papers on EEG, medical imaging and LLM agents</p>
+    <p class="url">ziadmohamdd.github.io/cv</p>
+  </div>
+<script>
+  // the same EEG stretch the CV draws under the name
+  const pts = [];
+  for (let x = 0; x <= 240; x += 3) {
+    const spike = x > 132 && x < 150 ? Math.sin((x - 132) / 18 * Math.PI) * -11 : 0;
+    pts.push(`${x},${(14 + Math.sin(x / 7) * 2.4 + Math.sin(x / 2.3 + 1) * 1.6 + spike).toFixed(1)}`);
+  }
+  document.querySelector("#t polyline").setAttribute("points", pts.join(" "));
+</script>
+</body>
+</html>
