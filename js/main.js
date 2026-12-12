@@ -1,5 +1,5 @@
-import { createOS } from "./os.js?v=202612121411";
-import { createAmbience } from "./ambience.js?v=202612121411";
+import { createOS } from "./os.js?v=202612121421";
+import { createAmbience } from "./ambience.js?v=202612121421";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
@@ -50,7 +50,7 @@ const LINES = [
   "",
   "CPU   : curiosity, 1 core, overclocked",
   "MEM   : 6 papers · 17 projects · 47 citations ........ <ok>",
-  "LANG  : English C1 (IELTS) ............................ <ok>",
+  "LANG  : English C2 (EF SET), C1 (IELTS) ............... <ok>",
   "",
   "Detecting devices...",
   "  E-JUST  Computer Science & IT, minor AI/DS ......... <ok>",
@@ -97,7 +97,7 @@ function startSimple() {
 async function start3D() {
   let scene;
   try {
-    const { startScene } = await import("./scene.js?v=202612121411");
+    const { startScene } = await import("./scene.js?v=202612121421");
     const os = { api: null };
     scene = startScene({
       stage: document.getElementById("stage"),

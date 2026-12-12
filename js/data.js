@@ -23,7 +23,7 @@ export const PROFILE = {
     ["Studying", "B.Sc. Computer Science and IT, minor in AI and data science, E-JUST, 2023 to 2027"],
     ["Focus", "EEG and biosignal deep learning, medical imaging, RAG, multi-agent LLM systems"],
     ["Research", "6 AI papers, 47 citations, h-index 3"],
-    ["English", "C1 (IELTS)"],
+    ["English", "C2 (EF SET, 2025), C1 (IELTS Academic 8.0, 2024)"],
   ],
   resume: "assets/Ziad_Mohamed_Resume.pdf",
 };
@@ -38,7 +38,7 @@ export const SKILLS = [
 export const PAPERS = [
   {
     title: "Enhancing Hydroponic Farming with Machine Learning: Growth Prediction and Anomaly Detection",
-    authors: "A. Métwalli, O. Shalash, A. Elhefny, N. Rezk, F. El Gohary, O. El Hennawy, et al.",
+    authors: "A. Métwalli, O. Shalash, A. Elhefny, N. Rezk, F. El Gohary, O. El Hennawy, F. Akrab, A. Shawky, Z. Mohamed, et al.",
     venue: "Engineering Applications of Artificial Intelligence, vol. 157, 2025",
     cites: 33,
   },
@@ -105,7 +105,7 @@ export const PROJECT_GROUPS = [
   {
     name: "LLMs and agents",
     projects: [
-      { name: "EGX evidence verification", line: "An evidence verifier that cut wrong cited figures from 18.6% to zero",
+      { name: "EGX evidence verification", line: "An evidence verifier for LLM stock advice: in pilot runs, no wrong cited figure got past it",
         body: "Tests whether an evidence verifier cuts wrong financial claims in LLM advice on Egyptian Exchange stocks, across four LangGraph setups: one agent or a three-agent team, each with the verifier on or off. The verifier checks every cited figure, allows one revision, then drops unsupported claims. Includes a reader for Arabic and English financial PDFs. In pilot runs on 12 cases, no wrong cited figure got past the verifier, while a single agent without it got up to 18.6% wrong.",
         tags: ["LangGraph", "Gemini", "OpenRouter", "EasyOCR", "Pytest"], repo: "EGX-Evidence-Verification", map: true },
       { name: "AskMIT", line: "A university assistant that answers from 1,264 documents, with citations",
