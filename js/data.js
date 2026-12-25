@@ -169,7 +169,7 @@ export const EXPERIENCE = [
     text: "A five-month program from the lab at the Graduate School of Engineering, covering the theory and practice of data science. Passed the final assessment." },
   { when: "Jul 2025", role: "Summer intern, The Green Leap", org: "CIB Egypt", where: "Hybrid", media: ["cib-green-leap"],
     text: "One-month summer internship on sustainable finance and ESG, focused on using data for social good and on how AI can power new solutions in the field." },
-  { when: "Nov 2024 to May 2025", role: "Data scientist trainee", org: "Digital Egypt Pioneers Initiative (DEPI)", where: "Ministry of Communications and IT",
+  { when: "Nov 2024 to May 2025", role: "Data scientist trainee", org: "Digital Egypt Pioneers Initiative (DEPI)", where: "Ministry of Communications and IT", media: [],
     text: "National program covering data science, machine learning and applied AI." },
 ];
 

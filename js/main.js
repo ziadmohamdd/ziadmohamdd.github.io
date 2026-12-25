@@ -1,5 +1,5 @@
-import { createOS } from "./os.js?v=202612251532";
-import { createAmbience } from "./ambience.js?v=202612251532";
+import { createOS } from "./os.js?v=202612251545";
+import { createAmbience } from "./ambience.js?v=202612251545";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
@@ -97,7 +97,7 @@ function startSimple() {
 async function start3D() {
   let scene;
   try {
-    const { startScene } = await import("./scene.js?v=202612251532");
+    const { startScene } = await import("./scene.js?v=202612251545");
     const os = { api: null };
     scene = startScene({
       stage: document.getElementById("stage"),
