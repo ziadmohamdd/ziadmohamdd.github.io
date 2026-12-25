@@ -169,7 +169,7 @@ export const EXPERIENCE = [
     text: "A five-month program from the lab at the Graduate School of Engineering, covering the theory and practice of data science. Passed the final assessment." },
   { when: "Jul 2025", role: "Summer intern, The Green Leap", org: "CIB Egypt", where: "Hybrid", media: ["cib-green-leap"],
     text: "One-month summer internship on sustainable finance and ESG, focused on using data for social good and on how AI can power new solutions in the field." },
-  { when: "Nov 2024 to May 2025", role: "Data scientist trainee", org: "Digital Egypt Pioneers Initiative (DEPI)", where: "Ministry of Communications and IT", media: [],
+  { when: "Nov 2024 to May 2025", role: "Data scientist trainee", org: "Digital Egypt Pioneers Initiative (DEPI)", where: "Ministry of Communications and IT", media: ["depi-certificate"],
     text: "National program covering data science, machine learning and applied AI." },
 ];
 
@@ -231,6 +231,7 @@ export const CERT_GROUPS = [
     { id: "cib-green-leap", title: "The Green Leap summer internship", by: "CIB Egypt", when: "Jul 2025" },
     { id: "aspire-leadership", title: "Aspire Leaders Program", by: "Aspire Institute", when: "Aug 2025" },
     { id: "meijo-summer", title: "Online Summer Program", by: "Meijo University", when: "Aug 2025" },
+    { id: "depi-certificate", title: "DEPI Data scientist", by: "Digital Egypt Pioneers Initiative (DEPI)", when: "Nov 2024 to May 2025" }
   ]},
   { name: "Courses and tests", items: [
     { id: "ielts", title: "IELTS Academic, overall 8.0 (C1)", by: "British Council", when: "Oct 2024" },
