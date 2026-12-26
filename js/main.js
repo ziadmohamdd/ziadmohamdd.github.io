@@ -1,5 +1,5 @@
-import { createOS } from "./os.js?v=202612251600";
-import { createAmbience } from "./ambience.js?v=202612251600";
+import { createOS } from "./os.js?v=202612260004";
+import { createAmbience } from "./ambience.js?v=202612260004";
 
 const params = new URLSearchParams(location.search);
 const small = matchMedia("(max-width: 760px), (max-height: 480px)").matches;
@@ -31,6 +31,23 @@ const clicks = (el) => {
   el.addEventListener("keydown", (e) => { if (!e.repeat) sound.tick("key"); });
 };
 clicks(osEl);
+
+// browsers don't wheel-scroll reliably inside the 3D-transformed monitor, so scroll the part under the mouse here
+function wheelScroll(root, getScale) {
+  root.addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return; // pinch or ctrl+wheel is page zoom
+    const sideways = e.shiftKey && !e.deltaX;
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : getScale();
+    const dx = (sideways ? e.deltaY : e.deltaX) * unit, dy = (sideways ? 0 : e.deltaY) * unit;
+    e.preventDefault();
+    for (let el = e.target; el && el !== root; el = el.parentElement) {
+      const cs = getComputedStyle(el), x = el.scrollLeft, y = el.scrollTop;
+      if (/auto|scroll/.test(cs.overflowY)) el.scrollTop += dy;
+      if (/auto|scroll/.test(cs.overflowX)) el.scrollLeft += dx;
+      if (el.scrollTop !== y || el.scrollLeft !== x) return;
+    }
+  }, { passive: false });
+}
 
 // phone: a full-screen copy of the desktop that opens after the camera zooms in
 let phoneEl = null, phoneOS = null, room = null;
@@ -97,7 +114,7 @@ function startSimple() {
 async function start3D() {
   let scene;
   try {
-    const { startScene } = await import("./scene.js?v=202612251600");
+    const { startScene } = await import("./scene.js?v=202612260004");
     const os = { api: null };
     scene = startScene({
       stage: document.getElementById("stage"),
@@ -109,6 +126,7 @@ async function start3D() {
     });
     room = scene;
     os.api = createOS(osEl, { getScale: scene.getScale, onShutdown: () => scene.zoomOut() });
+    wheelScroll(osEl, scene.getScale);
     if (phone) {
       phoneEl = document.createElement("div");
       phoneEl.className = "os compact phone-os"; phoneEl.hidden = true;
